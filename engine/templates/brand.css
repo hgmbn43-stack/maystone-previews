@@ -533,3 +533,13 @@ body.brand .bhero.type .bh-biz { max-width: 11ch; font-size: clamp(3.2rem, 14vw,
 body.brand .bhero.type::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%); }
 @media (prefers-reduced-motion: reduce) { .bh-glow { animation: none; } }
 {% endif %}
+{% if brand.about_quote %}
+/* About quote card (2 Dec 2026): for a business with no photos, a real customer's words stand where a stock photo would. */
+.about-img.about-quote { aspect-ratio: auto; max-height: none; background: color-mix(in srgb, var(--accent) 9%, {{ brand.palette.paper }}); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; align-content: center; min-height: 20rem; }
+.about-quote blockquote { margin: 0; }
+.about-quote .aq-mark { display: block; font: 700 5rem/.6 var(--display); color: var(--accent); margin-bottom: 1.2rem; }
+.about-quote p { margin: 0; font: 500 clamp(1.25rem, 2.6vw, 1.7rem)/1.35 var(--display); color: {{ brand.palette.ink }}; }
+.about-quote .aq-by { margin-top: 1.6rem; display: grid; gap: .3rem; }
+.about-quote .aq-by b { font: 600 .95rem/1.2 var(--body); color: {{ brand.palette.ink }}; }
+.about-quote .aq-by span { font: 600 .6rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); }
+{% endif %}

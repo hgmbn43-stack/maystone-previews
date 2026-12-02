@@ -486,7 +486,7 @@ def build_one(env, row, out_root, preview=True, details=None, lead_dir=None, dom
     # headings; the rest change the trade text. "menu": [{"title", "blurb", "price"}] is their real menu.
     copy = details.get("copy") if isinstance(details.get("copy"), dict) else {}
     if brand:
-        for k in ("headline", "sub", "about", "about_alt", "stats", "story", "story_kicker", "process", "alt"):
+        for k in ("headline", "sub", "about", "about_alt", "about_quote", "stats", "story", "story_kicker", "process", "alt"):
             if copy.get(k):
                 brand[k] = copy[k]
         if copy.get("palette"):   # the business's own colours (23 Nov 2026), e.g. from their logo

@@ -2,9 +2,160 @@
  "Lead ID": "L1550",
  "Business": "Plumb Bros",
  "Trade": "Plumber",
- "Town": "",
+ "Town": "Colchester",
  "Phone": "07800 769617",
  "Google rating": "5",
- "Google reviews": "8",
- "Google Maps": "https://www.google.com/maps/place/?q=place_id:ChIJbXjHg3MF2UcRcRv-eLIPwDM"
+ "Google reviews": "10",
+ "Google Maps": "https://www.google.com/maps/place/?q=place_id:ChIJbXjHg3MF2UcRcRv-eLIPwDM",
+ "details": {
+  "copy": {
+   "look": "clean",
+   "hero": "type",
+   "headline": [
+    "Boilers fitted, serviced and",
+    "looked after for years."
+   ],
+   "lede": "Dean runs Plumb Bros around Colchester, Wivenhoe and Brightlingsea: new boilers, yearly services, heating, leaks and landlord gas safety checks. Customers have him back year after year, and call him reliable, friendly and fairly priced.",
+   "about": [
+    "Ask for",
+    "Dean."
+   ],
+   "story": [
+    "Watch an old boiler",
+    "go."
+   ],
+   "quote_intro": "Tell Dean what's going on and he'll call you back.",
+   "services_title": "What Dean does",
+   "services_intro": "Every job below is one his customers have reviewed.",
+   "areas": [
+    "Wivenhoe",
+    "Brightlingsea"
+   ],
+   "postcodes": {
+    "Colchester": [
+     "CO1",
+     "CO2",
+     "CO3",
+     "CO4"
+    ],
+    "Wivenhoe": [
+     "CO7"
+    ],
+    "Brightlingsea": [
+     "CO7"
+    ]
+   },
+   "services": [
+    {
+     "title": "New boilers",
+     "blurb": "A new boiler fitted, with everything explained clearly.",
+     "intro": "Customers say Dean makes a boiler swap straightforward: a good price, quick, thorough, and he turns up when he says.",
+     "includes": [
+      "Your old boiler taken out and the new one fitted",
+      "Everything explained before and after",
+      "A call back when you ring"
+     ]
+    },
+    {
+     "title": "Boiler servicing",
+     "blurb": "A yearly service from the person who knows your boiler.",
+     "intro": "Several customers have had Dean back every year since he fitted their boiler.",
+     "includes": [
+      "A yearly boiler service",
+      "Help with any queries in between"
+     ]
+    },
+    {
+     "title": "Central heating",
+     "blurb": "Your heating system looked after year after year.",
+     "intro": "Dean maintains whole central heating systems as well as the boiler.",
+     "includes": [
+      "Central heating checked and maintained",
+      "Problems sorted when they come up"
+     ]
+    },
+    {
+     "title": "Leaks and pipework",
+     "blurb": "Leaks found and fixed, often at short notice.",
+     "intro": "One customer had a shower pipe leak fixed at short notice, for considerably less than another plumber had quoted.",
+     "includes": [
+      "Leaks traced and fixed",
+      "A neat finish",
+      "Updates on when he will arrive"
+     ]
+    },
+    {
+     "title": "Water tanks",
+     "blurb": "A failed water tank replaced quickly.",
+     "intro": "Dean has replaced a water tank at short notice for a customer.",
+     "includes": [
+      "Old tank out, new tank in"
+     ]
+    },
+    {
+     "title": "Landlord gas safety checks",
+     "blurb": "Gas safety inspections for rentals, by someone used to dealing with tenants.",
+     "intro": "A landlord has relied on Dean for several years for gas safety inspections and any issues at the rental.",
+     "includes": [
+      "Gas safety inspections",
+      "Polite and courteous with tenants",
+      "Practical advice and aftercare"
+     ]
+    }
+   ],
+   "reviews": [
+    [
+     "Dean fitted our boiler a few years ago and comes out every year to service it. He's reliable, professional and friendly, and always happy to help with any queries or problems. Would highly recommend Plumb Bros!",
+     "cyril wyatt",
+     "Google"
+    ],
+    [
+     "Dean came and fixed a leak from our shower pipes at short notice. He also found a way to sort it which would cost considerably less than we’d been quoted by another plumber, but without cutting corners on quality. He did a neat job and haven’t had any issues since! He also kept us updated on when he was going to arrive which was ideal.",
+     "Rachel Smythe",
+     "Google"
+    ],
+    [
+     "Dean not only installed our boiler, but has maintained it and our central heating system every year since. He is reliable trustworthy knowledgeable and efficient. I have no hesitation in recommending him for all your plumbing and central heating needs. Five stars.",
+     "Cherie Catchpole",
+     "Google"
+    ],
+    [
+     "Dean came round to fit our new boiler and did a fantastic job. He was friendly, polite and very efficient throughout. He explained everything clearly and made the whole process straightforward. Really pleased with the work and the service provided. Would highly recommend!",
+     "Ryan Jason Simmonds",
+     "Google"
+    ],
+    [
+     "Dean at Plumb Bros was recommended to me by a friend. I initially used him for gas safety inspections and he was always polite, courteous and used to dealing with tenants. I now rely on him for any issues at the rental and in my own property that I might have as he is reliable, prompt and reasonably priced. For several years, he has been on hand to offer me practical advice, that he always follows up with after care where applicable. Couldn't recommend him more.",
+     "Kate & Ben Stewart",
+     "Google"
+    ],
+    [
+     "We had a new boiler installed. Very impressed, good price, quick service and very thorough. Dean called back promptly and turned up on time. Glad to have found a good trustworthy local plumber/gas fitter. 5*",
+     "Paul ACPlus",
+     "Google"
+    ],
+    [
+     "Highly recommend! Dean replaced our water tank at short notice a few months back. Great service all round, lovely guy.",
+     "Tom Bailey",
+     "Google"
+    ],
+    [
+     "Rarely write reviews but, always had a great experience using Plumb Bros. The service is always on point, the work is carried promptly and efficiently, nothing is ever too much. What I appreciated most is the aftercare, the intention to build long term relationships through service and experience, rather than just doing a job and move on. Highly recommend! Keep up the work Plum Bros!",
+     "Ahmed Khan",
+     "Google"
+    ],
+    [
+     "An absolutely fantastic service from the most reliable, professional, knowledgeable plumbing heat engineer I’ve ever known. Totally recommended, especially if you want the job done right !",
+     "R W",
+     "Google"
+    ]
+   ],
+   "sub": "New boilers, yearly services, heating, leaks and landlord gas safety checks around Colchester, Wivenhoe and Brightlingsea.",
+   "about_quote": [
+    "He also found a way to sort it which would cost considerably less than we’d been quoted by another plumber, but without cutting corners on quality.",
+    "Rachel Smythe",
+    "Google review"
+   ]
+  }
+ }
 }
