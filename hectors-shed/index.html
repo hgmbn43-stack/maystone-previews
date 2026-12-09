@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hector's Shed | Homemade cakes, lunches and coffee in Shoreham-by-Sea</title>
+<meta name="description" content="Hector's Shed is a quirky little café on East Street, Shoreham-by-Sea. Cakes baked by Sandra, proper lunches, freshly ground coffee. Dogs welcome. Eat in or take away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/inside.webp">
+<style>
+:root{
+  --cream:#fbf4e6; --paper:#fffaf0; --ink:#2b2622; --soft:#6a5f55; --line:#e6d9c2;
+  --duck:#a9cfd2; --duck-deep:#2f6f78; --sage:#8fae8b; --wood:#c98a4b; --wood-deep:#8a5a2b;
+  --berry:#c8414b; --board:#23211f; --chalk:#f4efe4; --gold:#f2c14e;
+  --display:"Fraunces",Georgia,serif; --hand:"Caveat","Bradley Hand",cursive; --body:"Karla",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.05rem/1.65 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5.4vw,3.3rem)}
+h2 em{font-style:italic;color:var(--duck-deep)}
+.hand{font:700 clamp(1.5rem,4vw,2rem)/1.1 var(--hand);color:var(--berry);display:block;margin-bottom:.4rem;transform:rotate(-2deg);transform-origin:left}
+p{margin:0 0 1rem}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:52px;padding:.8rem 1.5rem;border-radius:999px;font:700 1rem/1 var(--body);text-decoration:none;border:2px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--berry);color:#fff;box-shadow:0 6px 0 #8f2a33}
+.btn-main:hover{box-shadow:0 8px 0 #8f2a33}
+.btn-ghost{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(0,0,0,.18);backdrop-filter:blur(3px)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* preview strip */
+.preview{background:var(--board);color:var(--chalk);font-size:.82rem;text-align:center;padding:.5rem 1rem}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(251,244,230,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font:600 1.55rem/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo small{font:700 1.15rem/1 var(--hand);color:var(--duck-deep);transform:rotate(-4deg)}
+.holly{width:26px;height:26px;flex:none}
+nav{display:none;gap:1.6rem;font-weight:500}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding:.2rem 0}
+nav a:hover{border-color:var(--berry)}
+.call{background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;padding:.65rem 1.1rem;border-radius:999px;white-space:nowrap;font-size:.95rem}
+@media(min-width:820px){nav{display:flex}}
+@media(max-width:560px){.logo small{display:none}.hero>img{object-position:68% 60%}.snow-btn span{display:none}.snow-btn{width:44px;height:44px;padding:0;font-size:1.1rem}}
+
+/* fairy lights */
+.lights{position:absolute;left:0;right:0;top:0;height:46px;z-index:4;pointer-events:none;overflow:hidden}
+.lights svg{width:100%;height:100%;display:block}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.8s}.bulb:nth-child(3n+1){animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* hero */
+.hero{padding:0;min-height:min(92svh,820px);display:grid;align-items:end;color:#fff;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:slow 22s ease-out both}
+@keyframes slow{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(35,26,18,.35) 0%,rgba(35,26,18,.12) 30%,rgba(35,26,18,.72) 78%,rgba(35,26,18,.9) 100%)}
+.hero-in{padding:7rem 0 2.6rem}
+.hero .hand{color:var(--gold);font-size:clamp(1.7rem,5vw,2.4rem)}
+.hero h1{font-size:clamp(3.4rem,13vw,7.2rem);font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(1.08rem,2.6vw,1.3rem);max-width:34rem;margin:1rem 0 1.6rem;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.open{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,250,240,.95);color:var(--ink);font-weight:700;font-size:.9rem;padding:.4rem .85rem;border-radius:999px;margin-bottom:1rem}
+.open i{width:10px;height:10px;border-radius:50%;background:#3f9b57;box-shadow:0 0 0 4px rgba(63,155,87,.25)}
+.open.shut i{background:#b9862c;box-shadow:0 0 0 4px rgba(185,134,44,.25)}
+
+/* little facts strip */
+.facts{background:var(--duck);padding:1.1rem 0}
+.facts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;justify-content:center;font-weight:700}
+.facts li{display:flex;align-items:center;gap:.45rem}
+.facts svg{width:20px;height:20px}
+
+/* bunting divider */
+.bunting{height:44px;margin-top:-1px;background:var(--duck);overflow:hidden}
+.bunting.on-cream{background:transparent}
+.bunting svg{width:100%;height:100%}
+
+/* hello */
+.hello .grid{display:grid;gap:2.4rem;align-items:center}
+.stack{position:relative;max-width:440px;margin-inline:auto;width:100%}
+.polaroid{background:#fff;padding:.7rem .7rem 2.6rem;box-shadow:0 14px 30px rgba(60,40,20,.18);position:relative}
+.polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroid figcaption,.polaroid span.cap{position:absolute;left:0;right:0;bottom:.5rem;text-align:center;font:700 1.35rem/1 var(--hand);color:var(--ink)}
+.stack .polaroid:first-child{transform:rotate(-3deg)}
+.stack{margin-bottom:5.5rem}.stack .polaroid:first-child figcaption{text-align:left;padding-left:1.1rem}.stack .polaroid:last-child{position:absolute;width:48%;right:0;bottom:-22%;transform:rotate(5deg)}
+.stack .polaroid:last-child img{aspect-ratio:3/4}
+.tape{position:absolute;top:-12px;left:50%;width:92px;height:26px;background:rgba(242,193,78,.75);transform:translateX(-50%) rotate(-3deg)}
+.hello p.big{font:400 clamp(1.25rem,2.9vw,1.55rem)/1.5 var(--display)}
+.sig{font:700 2rem/1 var(--hand);color:var(--duck-deep);margin-top:.6rem}
+@media(min-width:860px){.hello .grid{grid-template-columns:1fr 1.05fr;gap:5rem}.hello .stack{margin-bottom:4rem}}
+
+/* cakes board */
+.cakes{background:var(--board);color:var(--chalk);background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:5px 5px}
+.cakes h2 em{color:var(--gold)}
+.cakes .hand{color:var(--duck)}
+.cakes .grid{display:grid;gap:2.4rem;align-items:center}
+.chalk{list-style:none;margin:1.6rem 0 0;padding:0;font:500 clamp(1.5rem,4.2vw,1.9rem)/1.25 var(--hand);columns:1}
+.chalk li{padding:.35rem 0;border-bottom:1px dashed rgba(244,239,228,.25);display:flex;justify-content:space-between;gap:1rem;break-inside:avoid}
+.chalk li span{font:700 .7rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);align-self:center;white-space:nowrap}
+.cake-photos{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.cake-photos img{width:100%;height:100%;object-fit:cover;border-radius:14px;aspect-ratio:1}
+.cake-photos img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.cakes .note{margin-top:1.6rem;color:rgba(244,239,228,.82)}
+@media(min-width:860px){.cakes .grid{grid-template-columns:1.05fr 1fr;gap:4.5rem}.chalk{columns:2;column-gap:2.4rem}}
+
+/* menu */
+.menu{background:var(--paper)}
+.menu-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between;margin-bottom:1.6rem}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.3rem 0 1rem;scrollbar-width:none;position:sticky;top:60px;background:var(--paper);z-index:5;margin-inline:-1.25rem;padding-inline:1.25rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;font:700 .95rem/1 var(--body);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--duck-deep);border-color:var(--duck-deep);color:#fff}
+.panel{display:none}
+.panel.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.panel h3{font-size:1.5rem;margin:1.4rem 0 .2rem}
+.panel .sub{color:var(--soft);margin-bottom:.6rem}
+.dish{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.dish b{font:600 1.12rem/1.3 var(--display)}
+.dish .p{font:700 1.05rem/1.3 var(--body);color:var(--wood-deep);white-space:nowrap}
+.dish small{grid-column:1/-1;color:var(--soft);font-size:.95rem;line-height:1.5}
+.tag{display:inline-block;font:700 .62rem/1 var(--body);letter-spacing:.08em;background:var(--sage);color:#17301a;padding:.22rem .4rem;border-radius:4px;vertical-align:middle;margin-left:.35rem}
+.menu-cols{display:grid;gap:0 3.5rem}
+@media(min-width:860px){.menu-cols{grid-template-columns:1fr 1fr}}
+.smallprint{margin-top:1.6rem;font-size:.9rem;color:var(--soft);border:2px dashed var(--line);border-radius:12px;padding:.9rem 1.1rem}
+.smallprint b{color:var(--ink)}
+
+/* gallery */
+.gallery{background:var(--duck);padding-top:clamp(3rem,7vw,5rem)}
+.pile{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem 1rem;margin-top:2.2rem}
+.pile .polaroid{padding:.5rem .5rem 2.2rem;transition:transform .3s ease}
+.pile .polaroid img{aspect-ratio:1}
+.pile .polaroid:nth-child(4n+1){transform:rotate(-2.5deg)}
+.pile .polaroid:nth-child(4n+2){transform:rotate(2deg)}
+.pile .polaroid:nth-child(4n+3){transform:rotate(1.2deg)}
+.pile .polaroid:nth-child(4n){transform:rotate(-1.6deg)}
+.pile .polaroid:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pile .cap{font-size:1.15rem}
+@media(min-width:760px){.pile{grid-template-columns:repeat(4,1fr);gap:2rem 1.4rem}}
+
+/* reviews */
+.reviews .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem}
+.score{display:flex;align-items:center;gap:.9rem}
+.score b{font:600 3.4rem/1 var(--display)}
+.stars{color:var(--gold);letter-spacing:.1em;font-size:1.15rem}
+.rv{display:grid;gap:1.2rem;margin-top:2rem}
+.rv blockquote{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem;position:relative}
+.rv blockquote::before{content:"\201C";position:absolute;top:-.35rem;left:1rem;font:600 4rem/1 var(--display);color:var(--duck)}
+.rv p{margin:.9rem 0 .8rem;font-size:1rem}
+.rv cite{font-style:normal;font-weight:700;display:block}
+.rv cite span{font-weight:400;color:var(--soft);font-size:.88rem}
+@media(min-width:760px){.rv{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.rv{grid-template-columns:repeat(3,1fr)}}
+
+/* christmas */
+.xmas{background:#7d1f2a;color:#fff7ea;overflow:hidden;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 14px,transparent 14px 28px)}
+.xmas .hand{color:var(--gold)}
+.xmas h2 em{color:#ffd9a0}
+.xmas .grid{display:grid;gap:2rem;align-items:center}
+.xmas .card{background:#fff7ea;color:var(--ink);border-radius:18px;padding:1.5rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(1.5deg)}
+.xmas .card h3{font-size:1.5rem;margin-bottom:.5rem}
+.xmas .todo{border:2px dashed #c9b28a;border-radius:10px;padding:.7rem .9rem;color:var(--soft);font-size:.92rem;margin:.8rem 0}
+.xmas .todo b{display:block;font:700 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--berry);margin-bottom:.35rem}
+@media(min-width:860px){.xmas .grid{grid-template-columns:1.1fr .9fr;gap:4rem}}
+
+/* find us */
+.find .grid{display:grid;gap:2.2rem}
+.hours{width:100%;border-collapse:collapse;margin:.6rem 0 1.4rem}
+.hours td{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--duck-deep)}
+.hours tr.today td:first-child::after{content:"today";font:700 1.15rem/1 var(--hand);color:var(--berry);margin-left:.6rem}
+.addr{font:500 1.3rem/1.4 var(--display)}
+.map{border:0;width:100%;height:100%;min-height:340px;border-radius:18px;box-shadow:0 14px 30px rgba(60,40,20,.14)}
+.find .acts{margin-top:1.2rem}
+@media(min-width:860px){.find .grid{grid-template-columns:1fr 1.15fr;gap:4rem}}
+
+footer{background:var(--board);color:var(--chalk);padding:2.4rem 0 6.5rem;text-align:center;font-size:.95rem}
+footer .logo{justify-content:center;color:var(--chalk);margin-bottom:.6rem}
+footer a{color:var(--duck)}
+footer .made{margin-top:1.2rem;opacity:.7;font-size:.82rem}
+
+/* sticky phone bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(251,244,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none}
+.dock a:first-child{background:var(--berry);color:#fff}
+.dock a:last-child{border:2px solid var(--ink)}
+@media(min-width:820px){.dock{display:none}footer{padding-bottom:2.4rem}}
+
+/* snow */
+#snow{position:fixed;inset:0;z-index:20;pointer-events:none}
+.snow-btn{position:fixed;right:.8rem;bottom:5.2rem;z-index:41;border:0;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);font:700 .82rem/1 var(--body);padding:.6rem .85rem;cursor:pointer;min-height:40px}
+@media(min-width:820px){.snow-btn{bottom:1rem}}
+
+.rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rise.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.hero>img,.bulb{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="preview">Website preview for Hector's Shed, made by Maystone. Prices and anything in a dashed box are for Sandra to check.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Hector's Shed, home">
+      <svg class="holly" viewBox="0 0 32 32" aria-hidden="true"><path d="M15 17C9 19 5 16 3 11c5-1 6-4 9-2 0-3 2-4 4-6 1 4 4 6 2 10z" fill="#3d7a48"/><path d="M17 17c6 2 10-1 12-6-5-1-6-4-9-2 0-1-1-2-2-3-1 3-3 6-1 11z" fill="#2f6238"/><circle cx="14" cy="21" r="3.2" fill="#c8414b"/><circle cx="19.5" cy="20" r="3.2" fill="#d9525c"/><circle cx="17" cy="24.5" r="3.2" fill="#b3343e"/></svg>
+      Hector's Shed <small>on East St</small>
+    </a>
+    <nav aria-label="Main">
+      <a href="#cakes">Cakes</a><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#find">Find us</a>
+    </nav>
+    <a class="call" href="tel:01273463950">01273 463950</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Welcome to Hector's Shed">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 6 Q100 34 200 8 T400 8 T600 8 T800 8 T1000 8 T1200 8" fill="none" stroke="#1d1a17" stroke-width="2"/>
+        <g id="bulbs"></g></svg>
+    </div>
+    <img src="img/inside.webp" alt="Inside Hector's Shed: duck-egg blue walls, chalkboard menus, pendant lights and cakes under glass domes" fetchpriority="high">
+    <div class="wrap hero-in">
+      <span class="open" id="open"><i></i><span>Open 9 to 4, Sundays 10 to 4</span></span>
+      <span class="hand">Come in, sit down, have cake.</span>
+      <h1>Hector's Shed</h1>
+      <p>A quirky little café on East Street in Shoreham-by-Sea. Cakes baked by Sandra, proper lunches and freshly ground coffee. Eat in or take away.</p>
+      <div class="acts">
+        <a class="btn btn-main" href="#menu">See the menu</a>
+        <a class="btn btn-ghost" href="#find">Find us</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap"><ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C10 3.8 8.4 2.5 5.5 3c-2.8.5-4 3-3.5 4.5.5 1.600 2.300 2.900 4 2.500"/><path d="M14 5.2c0-1.400 1.600-2.700 4.500-2.200 2.800.5 4 3 3.500 4.500-.5 1.600-2.300 2.900-4 2.500"/><path d="M8 14v.5M16 14v.5M11.250 16.250h1.500L12 17z"/><path d="M4.420 11.250a13.200 13.200 0 0 0-.490 3.570c0 4 3.600 7.200 8.100 7.200s8.100-3.200 8.100-7.200c0-1.200-.200-2.400-.500-3.600"/></svg>Dogs welcome</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.500a10 10 0 0 1 14 0M8.500 16a5 5 0 0 1 7 0M2 9a14.500 14.500 0 0 1 20 0"/><circle cx="12" cy="19.500" r=".6" fill="currentColor"/></svg>Free Wi-Fi</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>Lots for veggies and vegans</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM7 2v3M11 2v3M15 2v3"/></svg>Eat in or take away</li>
+    </ul></div>
+  </div>
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 2 Q600 20 1200 2" fill="none" stroke="#2b2622" stroke-width="1.5"/><g id="flags"></g></svg></div>
+
+  <section class="hello" id="about">
+    <div class="wrap grid">
+      <div class="stack rise">
+        <figure class="polaroid" style="margin:0"><i class="tape"></i><img src="img/outside-table.webp" alt="A table outside Hector's Shed with pots of flowers and a crochet blanket on the chair" loading="lazy"><figcaption>a seat in the sun</figcaption></figure>
+        <figure class="polaroid" style="margin:0"><img src="img/shopfront-blue.webp" alt="The front of Hector's Shed with deckchairs and tables outside" loading="lazy"><figcaption>that's us!</figcaption></figure>
+      </div>
+      <div class="rise">
+        <span class="hand">Hello from Sandra</span>
+        <h2>A proper <em>local</em> café.</h2>
+        <p class="big" style="margin-top:1.2rem">Sandra took over this quirky little café in 2018, and she bakes every cake herself.</p>
+        <p>We serve great quality food to the people of Shoreham: home-baked cakes and scones, hot lunches until 3pm, and plenty for vegetarians and vegans. The coffee is ground fresh, and there are herbal teas and cold drinks too.</p>
+        <p>Inside you'll find all sorts of interesting bits dotted around, with big windows to sit beside and watch the world go by. There's seating outside as well, and your dog is very welcome.</p>
+        <p class="sig">Sandra &amp; the team x</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cakes" id="cakes">
+    <div class="wrap grid">
+      <div class="rise">
+        <span class="hand">All made by Sandra</span>
+        <h2>Today's <em>homemade</em> cakes</h2>
+        <ul class="chalk">
+          <li>Carrot &amp; walnut</li>
+          <li>Lemon drizzle <span>gluten free</span></li>
+          <li>Vegan chocolate <span>vegan</span></li>
+          <li>Victoria sandwich</li>
+          <li>Lime &amp; courgette</li>
+          <li>Coconut &amp; clementine</li>
+          <li>Gingerbread &amp; lemon</li>
+          <li>Butternut squash &amp; pecan</li>
+        </ul>
+        <p class="note">Plus home-baked scones with butter and jam, and toasted tea cakes. The counter changes from day to day, so pop in and see what's out.</p>
+      </div>
+      <div class="cake-photos rise">
+        <img src="img/carrot-cake.webp" alt="A slice of carrot cake on a vintage rose plate with a mug of coffee" loading="lazy">
+        <img src="img/coffee-cake.webp" alt="A slice of cake and a latte on a blue table outside" loading="lazy">
+        <img src="img/scones-jam.webp" alt="A homemade scone with jam and butter" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-top">
+        <div><span class="hand">Hot food until 3pm</span><h2>What's on the <em>menu</em></h2></div>
+        <p style="max-width:24rem;margin:0;color:var(--soft)">Order at the counter. Bread is multi-seeded, farmhouse white, brown or rye. Gluten-free is £1.50 extra.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        <button role="tab" aria-selected="true" data-p="lunch">Lunch</button>
+        <button role="tab" aria-selected="false" data-p="sarnies">Sandwiches &amp; wraps</button>
+        <button role="tab" aria-selected="false" data-p="breakfast">Breakfast</button>
+        <button role="tab" aria-selected="false" data-p="kids">Kids &amp; drinks</button>
+      </div>
+
+      <div class="panel on" id="p-lunch">
+        <div class="menu-cols">
+          <div>
+            <h3>On toast</h3>
+            <div class="dish"><b>Hector's Welsh rarebit</b><span class="p">£9.50</span><small>Two slices of toast with our Welsh rarebit, served with a small salad garnish.</small></div>
+            <div class="dish"><b>Cheese on toast</b><span class="p">£8.95</span><small>Two slices of toast with a small salad garnish and a pot of pickle.</small></div>
+            <h3>Filled jackets</h3>
+            <div class="dish"><b>Coronation chicken</b><span class="p">£8.50</span><small>Our own curried mayo mixed with chicken.</small></div>
+            <div class="dish"><b>Cheese &amp; beans <i class="tag">V</i></b><span class="p">£7.95</span><small>Add a Lincolnshire sausage for £1.50.</small></div>
+            <div class="dish"><b>Three bean chilli <i class="tag">V</i></b><span class="p">£7.95</span><small>Our own three bean chilli. Add grated cheese for £1.50.</small></div>
+            <div class="dish"><b>Tuna &amp; cheese</b><span class="p">£8.50</span><small>Mature cheese, tuna mayo and onion.</small></div>
+          </div>
+          <div>
+            <h3>Vegan bowls</h3>
+            <div class="dish"><b>Hector's salad bowl <i class="tag">VG</i></b><span class="p">£9.00</span><small>Homemade houmous, peppers, salad leaves, tomatoes, cucumber, sliced beetroot, apple and avocado, with our homemade dressing and a slice of toast.</small></div>
+            <div class="dish"><b>Add extra</b><span class="p">£1.50</span><small>Chicken breast, grilled halloumi, tuna mayo or crumbed feta.</small></div>
+            <h3>Seasonal specials</h3>
+            <p class="sub">Ask what's on the board today.</p>
+            <div class="dish"><b>Frittata</b><span class="p"></span></div>
+            <div class="dish"><b>Quiches</b><span class="p"></span></div>
+            <div class="dish"><b>Vegan or meat sausage rolls</b><span class="p"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-sarnies">
+        <div class="menu-cols">
+          <div>
+            <h3>Sandwiches</h3>
+            <div class="dish"><b>Hector's BLT</b><span class="p">£7.95</span></div>
+            <div class="dish"><b>Chicken, bacon &amp; avocado</b><span class="p">£7.95</span><small>With crispy bacon, avocado and mayo.</small></div>
+            <div class="dish"><b>Coronation chicken</b><span class="p">£7.95</span><small>With mixed salad leaves.</small></div>
+            <div class="dish"><b>Tuna mayo</b><span class="p">£6.50</span><small>With red onion.</small></div>
+            <div class="dish"><b>Honey roasted ham</b><span class="p">£7.95</span><small>With mustard mayo and salad leaves.</small></div>
+            <div class="dish"><b>Grilled halloumi <i class="tag">V</i></b><span class="p">£7.95</span><small>With avocado, sliced tomatoes and spinach.</small></div>
+          </div>
+          <div>
+            <h3>It's a wrap</h3>
+            <div class="dish"><b>Hot chicken</b><span class="p">£7.95</span><small>Chicken, avocado, spinach, grated cheese and sweet chilli.</small></div>
+            <div class="dish"><b>Hot halloumi <i class="tag">V</i></b><span class="p">£7.95</span><small>Roasted peppers, avocado, pesto and fresh spinach.</small></div>
+            <div class="dish"><b>Homemade houmous <i class="tag">VG</i></b><span class="p">£7.95</span><small>Avocado, spinach and sundried tomatoes.</small></div>
+            <div class="dish"><b>Mixed cheese <i class="tag">V</i></b><span class="p">£6.95</span><small>Red Leicester, mature cheddar and spring onion in mayo, with caramelised onion and spinach.</small></div>
+            <h3>Toasties or ciabatta</h3>
+            <div class="dish"><b>Cheese &amp; ham</b><span class="p">£7.95</span></div>
+            <div class="dish"><b>Tuna &amp; cheese</b><span class="p">£7.95</span></div>
+            <div class="dish"><b>Bacon, brie &amp; cranberry</b><span class="p">£8.50</span></div>
+            <div class="dish"><b>Mixed cheeses, spring onion &amp; caramelised onion chutney <i class="tag">V</i></b><span class="p">£7.95</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-breakfast">
+        <div class="menu-cols">
+          <div>
+            <h3>Happy Hector breakfasts</h3>
+            <div class="dish"><b>The Big Bang</b><span class="p"></span><small>Free range egg, two rashers of grilled bacon, Lincolnshire sausages, mushrooms, baked beans and hash brown, with toast and butter.</small></div>
+            <div class="dish"><b>The Veggie-Bomb <i class="tag">V</i></b><span class="p"></span><small>Veggie sausage, mushrooms, baked beans, fried egg and cherry tomatoes, with artisan toast and butter.</small></div>
+            <div class="dish"><b>Veggie bap <i class="tag">V</i></b><span class="p"></span><small>Veggie sausage, avocado, hash brown and fried egg.</small></div>
+          </div>
+          <div>
+            <h3>&nbsp;</h3>
+            <div class="dish"><b>Scrambled eggs</b><span class="p"></span><small>Three free range eggs on two slices of toast. Add grilled bacon or fresh smoked salmon.</small></div>
+            <div class="dish"><b>Toast <i class="tag">V</i></b><span class="p"></span><small>Two slices of multi-seeded or farmhouse white, with jam, Marmite, honey or marmalade.</small></div>
+            <div class="dish"><b>Infamous vegan bowl <i class="tag">VG</i></b><span class="p"></span><small>Avocado, homemade houmous, olives, green salad, apple, red cabbage, carrots and mixed tomatoes.</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-kids">
+        <div class="menu-cols">
+          <div>
+            <h3>Kids' Little Shed</h3>
+            <div class="dish"><b>Quarter-cut sandwiches</b><span class="p"></span><small>Tuna, Marmite, cheese, ham or jam, with crisps, a chocolate brownie and our own milkshake or juice.</small></div>
+          </div>
+          <div>
+            <h3>Drinks</h3>
+            <div class="dish"><b>Coffee</b><span class="p"></span><small>Freshly ground here and made how you like it. Soya milk available.</small></div>
+            <div class="dish"><b>Tea and herbal teas</b><span class="p"></span></div>
+            <div class="dish"><b>Smoothies and cold drinks</b><span class="p"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="smallprint"><b>Allergies?</b> Please ask a member of staff before you order. <b>For Sandra to check:</b> prices are copied from the printed menu in a customer's photo, and breakfast and drinks prices still need adding.</p>
+    </div>
+  </section>
+
+  <section class="gallery" id="photos">
+    <div class="wrap">
+      <span class="hand" style="color:var(--board)">Snaps from the Shed</span>
+      <h2>Have a <em style="color:var(--board)">look round</em></h2>
+      <div class="pile">
+        <div class="polaroid rise"><img src="img/scone-tea.webp" alt="A scone with jam and two mugs of coffee" loading="lazy"><span class="cap">scone o'clock</span></div>
+        <div class="polaroid rise"><img src="img/veggie-breakfast.webp" alt="A vegetarian breakfast with tomatoes on the vine, mushrooms, avocado and beans" loading="lazy"><span class="cap">veggie breakfast</span></div>
+        <div class="polaroid rise"><img src="img/cappuccinos.webp" alt="Two cappuccinos dusted with chocolate" loading="lazy"><span class="cap">two cappuccinos</span></div>
+        <div class="polaroid rise"><img src="img/jacket-potato.webp" alt="A jacket potato with coronation chicken and salad" loading="lazy"><span class="cap">coronation jacket</span></div>
+        <div class="polaroid rise"><img src="img/sandwich.webp" alt="A sandwich on seeded bread with salad and a mug of tea" loading="lazy"><span class="cap">lunch outside</span></div>
+        <div class="polaroid rise"><img src="img/coffee-walnut-cake.webp" alt="Coffee and walnut cake with a hot chocolate" loading="lazy"><span class="cap">coffee &amp; walnut</span></div>
+        <div class="polaroid rise"><img src="img/counter-specials.webp" alt="The counter with handwritten specials boards" loading="lazy"><span class="cap">today's specials</span></div>
+        <div class="polaroid rise"><img src="img/shopfront-green.webp" alt="Hector's Shed from the street with tables outside" loading="lazy"><span class="cap">see you soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="hand">Kind words</span><h2>What people <em>say</em></h2></div>
+        <div class="score"><b>4.6</b><div><div class="stars" aria-label="4.6 out of 5">★★★★★</div>from 265 Google reviews<br><a href="https://www.google.com/maps/search/?api=1&query=Hector%27s+Shed+36+East+Street+Shoreham-by-Sea" target="_blank" rel="noopener">Read them all on Google</a></div></div>
+      </div>
+      <div class="rv">
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>Dog friendly independent local business. Friendly service and all homemade food. Yummy and will be back.</p><cite>Alan <span>· Google review</span></cite></blockquote>
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>Such a lovely gesture from the team at Hector’s Shed Cafe. My child was really poorly and we were waiting outside for their prescription when the staff kindly brought a juice out to the car for us. It might seem like a small thing, but during a really stressful time it meant so much. Such genuine kindness and thoughtfulness. Thank you for making a difficult moment a little bit easier. ❤️</p><cite>Sam Whiting <span>· Google review</span></cite></blockquote>
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>My partner and I have been searching for a special carrot cake for the past few months around Brighton and have had our eye on Hectors Shed for a while and stopped in today after having a pretty terrible day. The young guy with nice hair (as remarked on by many now!) and glasses was so sweet and friendly, it really cheered us up and meant a lot. The carrot cake and chocolate fudge cake were OUTSTANDING! So so good and exactly what we’ve been looking for. Thank you so much for such a lovely experience, we will definitely be back 😊</p><cite>D C <span>· Google review</span></cite></blockquote>
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>It is very nice and warm in here. The coffee is really good and I love the mugs. The plate thaty carrot cake was given looks marvellous and a fork looked amazing. The carrot cake itself is a work of art, it's very well balanced in terms of sugar and I can even see carrots in it. I'm very happy.</p><cite>Alex Tyazhkorob <span>· Google review</span></cite></blockquote>
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>Gorgeous little cafe! I’m a local and they have been nothing but warm and inviting. They even stock books from local illustrators and authors which I find a lovely touch. They remember me everytime and have even made custom drinks for me before! Workers are all lovely and make every cake/pastry/meal by hand! Can’t recommend them enough!</p><cite>Sarah <span>· Google review</span></cite></blockquote>
+        <blockquote class="rise"><div class="stars">★★★★★</div><p>Only my second visit here but will be my go to when in Shoreham, great cappuccinos &amp; the bread pudding which you rarely see nowadays took me back, exactly how it should be &amp; a generous serving.</p><cite>Dave Glicksman <span>· Google review</span></cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="xmas" id="christmas">
+    <div class="wrap grid">
+      <div class="rise">
+        <span class="hand">Ho ho hello</span>
+        <h2>Merry Christmas from <em>all of us</em> at the Shed</h2>
+        <p style="margin-top:1.2rem;font-size:1.15rem">Come in out of the cold. Warm up with a hot chocolate and a slice of something homemade while you do your Christmas shopping in Shoreham.</p>
+        <p>Sandra also makes celebration cakes to order. If you'd like one for a party or a get-together, give her a ring and have a chat about it.</p>
+        <div class="acts"><a class="btn btn-main" href="tel:01273463950" style="background:#fff7ea;color:#7d1f2a;box-shadow:0 6px 0 #4f1219">Ring Sandra on 01273 463950</a></div>
+      </div>
+      <div class="card rise">
+        <h3>Christmas opening hours</h3>
+        <div class="todo"><b>For Sandra to fill in</b>Christmas Eve, Christmas Day, Boxing Day and New Year hours go here.</div>
+        <p style="margin:0;color:var(--soft)">Until then we're open as usual: 9 to 4 Monday to Saturday, 10 to 4 on Sundays.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="find" id="find">
+    <div class="wrap grid">
+      <div class="rise">
+        <span class="hand">Pop in</span>
+        <h2>Find <em>us</em></h2>
+        <p class="addr" style="margin-top:1.2rem">36 East Street<br>Shoreham-by-Sea BN43 5ZD</p>
+        <p style="color:var(--soft)">Just round the corner from the churchyard, away from the busy high street.</p>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Monday</td><td>9am to 4pm</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>9am to 4pm</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>9am to 4pm</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>9am to 4pm</td></tr>
+          <tr data-d="5"><td>Friday</td><td>9am to 4pm</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>9am to 4pm</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>10am to 4pm</td></tr>
+        </table>
+        <p>Phone <a href="tel:01273463950"><b>01273 463950</b></a><br>Email <a href="mailto:hectorsshed@gmail.com"><b>hectorsshed@gmail.com</b></a><br>Instagram <a href="https://www.instagram.com/hectorsshed_cafe/" target="_blank" rel="noopener"><b>@hectorsshed_cafe</b></a></p>
+        <div class="acts">
+          <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&destination=Hector%27s+Shed+36+East+Street+Shoreham-by-Sea+BN43+5ZD" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" href="tel:01273463950">Call us</a>
+        </div>
+      </div>
+      <iframe class="map rise" title="Map showing Hector's Shed on East Street, Shoreham-by-Sea" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.27850%2C50.83110%2C-0.26850%2C50.83515&amp;layer=mapnik&amp;marker=50.83313%2C-0.27350"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Hector's Shed</div>
+    <p style="margin:0">36 East Street, Shoreham-by-Sea BN43 5ZD · <a href="tel:01273463950">01273 463950</a></p>
+    <p style="margin:.4rem 0 0">Dogs welcome · Free Wi-Fi · Eat in or take away</p>
+    <p class="made">Preview made by Maystone. Photos are from Hector's Shed's own website and its Google listing.</p>
+  </div>
+</footer>
+
+<div class="dock"><a href="tel:01273463950">Call us</a><a href="#find">Find us</a></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="snow-btn" id="snowBtn" type="button" aria-pressed="true" aria-label="Turn the snow on or off">❄<span> Snow: on</span></button>
+
+<script>
+(function(){
+  // fairy lights and bunting, drawn once
+  var cols=["#f2c14e","#c8414b","#8fae8b","#a9cfd2","#f08a4b"],g=document.getElementById("bulbs"),s="";
+  for(var i=0;i<26;i++){var x=22+i*46.5,t=(x%200)/200,y=6+Math.sin(t*Math.PI)*((Math.floor(x/200)%2)?-0:14)+ (Math.floor(x/200)%2?2:0);
+    s+='<g class="bulb"><rect x="'+(x-2.5)+'" y="'+(y+2)+'" width="5" height="5" fill="#1d1a17"/><ellipse cx="'+x+'" cy="'+(y+13)+'" rx="5.5" ry="8" fill="'+cols[i%5]+'"/><ellipse cx="'+x+'" cy="'+(y+13)+'" rx="11" ry="14" fill="'+cols[i%5]+'" opacity=".22"/></g>';}
+  g.innerHTML=s;
+  var f=document.getElementById("flags"),fc=["#c8414b","#fbf4e6","#2f6f78","#f2c14e","#8fae8b"],o="";
+  for(var j=0;j<30;j++){var fx=10+j*40,u=fx/1200,fy=2+36*u*(1-u);o+='<path d="M'+fx+' '+fy+' l28 '+(1.2*(1-2*u))+' l-14 26z" fill="'+fc[j%5]+'" stroke="#2b2622" stroke-width=".6"/>';}
+  f.innerHTML=o;
+
+  // open now, in UK time
+  try{
+    var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),m={};
+    p.forEach(function(x){m[x.type]=x.value});
+    var d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(m.weekday),now=(+m.hour)+(+m.minute)/60,start=d===0?10:9,el=document.getElementById("open");
+    var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row)row.classList.add("today");
+    if(now>=start&&now<16){el.lastChild.textContent="Open now until 4pm";}
+    else{el.classList.add("shut");var tm=(now<start)?d:(d+1)%7;el.lastChild.textContent=(now<start?"Opens today at ":"Opens tomorrow at ")+(tm===0?"10am":"9am");}
+  }catch(e){}
+
+  // menu tabs
+  var tabs=document.querySelectorAll(".tabs button");
+  tabs.forEach(function(b){b.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});
+    document.querySelectorAll(".panel").forEach(function(pn){pn.classList.toggle("on",pn.id==="p-"+b.dataset.p)});
+  });});
+
+  // gentle reveal
+  var els=document.querySelectorAll(".rise");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){io.observe(e)});}
+  else els.forEach(function(e){e.classList.add("is-in")});
+
+  // snow: light, pauses off-screen, off for reduced motion, remembers the switch
+  var c=document.getElementById("snow"),btn=document.getElementById("snowBtn"),x=c.getContext("2d"),fl=[],on=true,raf=0,W=0,H=0;
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{if(localStorage.getItem("hs_snow")==="off")on=false}catch(e){}
+  if(calm)on=false;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  function make(){fl=[];var n=Math.min(70,Math.round(innerWidth/14));for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.35+Math.random()*.9,w:Math.random()*6.28});}
+  function tick(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";
+    for(var i=0;i<fl.length;i++){var k=fl[i];k.y+=k.v;k.w+=.012;k.x+=Math.sin(k.w)*.45;if(k.y>H+4){k.y=-4;k.x=Math.random()*W}
+      x.beginPath();x.arc(k.x,k.y,k.r,0,6.28);x.fill();}
+    raf=requestAnimationFrame(tick);}
+  function set(){btn.lastChild.textContent=" Snow: "+(on?"on":"off");btn.style.opacity=on?1:.6;btn.setAttribute("aria-pressed",on);cancelAnimationFrame(raf);
+    if(on){size();make();tick()}else x.clearRect(0,0,W,H);}
+  btn.addEventListener("click",function(){on=!on;try{localStorage.setItem("hs_snow",on?"on":"off")}catch(e){}set()});
+  addEventListener("resize",function(){if(on){size();make()}});
+  document.addEventListener("visibilitychange",function(){cancelAnimationFrame(raf);if(on&&!document.hidden)tick()});
+  set();
+})();
+</script>
+</body>
+</html>
