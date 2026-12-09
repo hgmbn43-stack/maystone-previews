@@ -51,7 +51,7 @@ nav a{text-decoration:none;border-bottom:2px solid transparent;padding:.2rem 0}
 nav a:hover{border-color:var(--berry)}
 .call{background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;padding:.65rem 1.1rem;border-radius:999px;white-space:nowrap;font-size:.95rem}
 @media(min-width:820px){nav{display:flex}}
-@media(max-width:560px){.logo small{display:none}.hero>img{object-position:68% 60%}.snow-btn span{display:none}.snow-btn{width:44px;height:44px;padding:0;font-size:1.1rem}}
+@media(max-width:560px){.logo small{display:none}.snow-btn span{display:none}.snow-btn{width:44px;height:44px;padding:0;font-size:1.1rem}}
 
 /* fairy lights */
 .lights{position:absolute;left:0;right:0;top:0;height:46px;z-index:4;pointer-events:none;overflow:hidden}
@@ -62,7 +62,7 @@ nav a:hover{border-color:var(--berry)}
 
 /* hero */
 .hero{padding:0;min-height:min(92svh,820px);display:grid;align-items:end;color:#fff;isolation:isolate;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:slow 22s ease-out both}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 @keyframes slow{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(35,26,18,.35) 0%,rgba(35,26,18,.12) 30%,rgba(35,26,18,.72) 78%,rgba(35,26,18,.9) 100%)}
 .hero-in{padding:7rem 0 2.6rem}
@@ -204,7 +204,7 @@ footer .made{margin-top:1.2rem;opacity:.7;font-size:.82rem}
 
 .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rise.is-in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.hero>img,.bulb{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.bulb{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -229,7 +229,7 @@ footer .made{margin-top:1.2rem;opacity:.7;font-size:.82rem}
       <svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 6 Q100 34 200 8 T400 8 T600 8 T800 8 T1000 8 T1200 8" fill="none" stroke="#1d1a17" stroke-width="2"/>
         <g id="bulbs"></g></svg>
     </div>
-    <img src="img/inside.webp" alt="Inside Hector's Shed: duck-egg blue walls, chalkboard menus, pendant lights and cakes under glass domes" fetchpriority="high">
+    <video id="heroVid" muted loop playsinline preload="auto" poster="img/inside.webp" aria-label="Inside Hector's Shed: duck-egg blue walls, chalkboard menus, pendant lights and cakes under glass domes"></video>
     <div class="wrap hero-in">
       <span class="open" id="open"><i></i><span>Open 9 to 4, Sundays 10 to 4</span></span>
       <span class="hand">Come in, sit down, have cake.</span>
@@ -477,7 +477,7 @@ footer .made{margin-top:1.2rem;opacity:.7;font-size:.82rem}
     <div class="logo">Hector's Shed</div>
     <p style="margin:0">36 East Street, Shoreham-by-Sea BN43 5ZD · <a href="tel:01273463950">01273 463950</a></p>
     <p style="margin:.4rem 0 0">Dogs welcome · Free Wi-Fi · Eat in or take away</p>
-    <p class="made">Preview made by Maystone. Photos are from Hector's Shed's own website and its Google listing.</p>
+    <p class="made">Preview made by Maystone. Photos are from Hector's Shed's own website and its Google listing. The moving picture at the top is their own photo, brought to life with AI.</p>
   </div>
 </footer>
 
@@ -495,6 +495,11 @@ footer .made{margin-top:1.2rem;opacity:.7;font-size:.82rem}
   var f=document.getElementById("flags"),fc=["#c8414b","#fbf4e6","#2f6f78","#f2c14e","#8fae8b"],o="";
   for(var j=0;j<30;j++){var fx=10+j*40,u=fx/1200,fy=2+36*u*(1-u);o+='<path d="M'+fx+' '+fy+' l28 '+(1.2*(1-2*u))+' l-14 26z" fill="'+fc[j%5]+'" stroke="#2b2622" stroke-width=".6"/>';}
   f.innerHTML=o;
+
+  // moving top photo: tall cut on phones, still picture for reduced motion
+  var hv=document.getElementById("heroVid"),tall=innerWidth<innerHeight*.8;
+  if(tall)hv.poster="img/inside-tall.webp";
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){hv.src=tall?"img/inside-tall.mp4":"img/inside.mp4";var pl=hv.play();if(pl&&pl.catch)pl.catch(function(){});}
 
   // open now, in UK time
   try{
