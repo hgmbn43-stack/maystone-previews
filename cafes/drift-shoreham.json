@@ -1,0 +1,409 @@
+{
+ "slug": "drift-shoreham",
+ "name": "Drift",
+ "owner": "the owner",
+ "logo": "Drift <i>Shoreham</i>",
+ "title": "Drift Shoreham | Coffee, brunch and burritos on East Street, Shoreham-by-Sea",
+ "desc": "Drift is a coffee shop and brunch spot at 8-10 East Street, Shoreham-by-Sea. Artisan coffee, breakfast burritos, smoothies and a sunny terrace. Dogs welcome.",
+ "palette": {
+  "main": "#1f5245",
+  "deep": "#143a31",
+  "mid": "#4f8474",
+  "tint": "#f3e4d8",
+  "cream": "#fbf6ee",
+  "paper": "#fffaf3",
+  "letter": "#fbeee2",
+  "accent": "#e2703f",
+  "accent_deep": "#b24f24",
+  "em": "#e2703f",
+  "ink": "#16221e",
+  "muted": "#5a6661",
+  "line": "#e8dccb",
+  "on_dark": "#f7b99a",
+  "xmas_bg": "#12332b"
+ },
+ "fonts": {
+  "url": "https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap",
+  "display": "\"Jost\",\"Century Gothic\",system-ui,sans-serif",
+  "body": "\"Outfit\",system-ui,-apple-system,\"Segoe UI\",sans-serif"
+ },
+ "contact": {
+  "href": "tel:01273231055",
+  "label": "01273 231055",
+  "dock": "Call"
+ },
+ "hero": {
+  "bg": "room",
+  "photo": "front",
+  "pos": "50% 60%",
+  "alt": "Drift on East Street: a dark green building with pale pink panels and DRIFT in black letters on a timber sign",
+  "caption": "8-10 East Street",
+  "open_default": "Coffee · Food · Drinks",
+  "h1": "Coffee, brunch and <em>a seat in the sun.</em>",
+  "lede": "A coffee shop on East Street in the middle of Shoreham. Artisan coffee, breakfast burritos, smoothies and a terrace out front. Dogs are welcome."
+ },
+ "facts": [
+  "Dogs welcome",
+  "Terrace on East Street",
+  "Vegetarian and vegan options",
+  "Good for laptops",
+  "Wine and beer too"
+ ],
+ "film": {
+  "photo": "front",
+  "alt": "The front of Drift",
+  "h2": "Look for <em>the green one</em>",
+  "keys": [
+   [
+    50,
+    40,
+    1
+   ],
+   [
+    50,
+    70,
+    1.5
+   ],
+   [
+    47,
+    74,
+    2.3
+   ]
+  ],
+  "caps": [
+   [
+    "Dark green, pale pink panels.",
+    "You can't miss it on East Street."
+   ],
+   [
+    "DRIFT, in black on timber.",
+    "Numbers 8 to 10."
+   ],
+   [
+    "Come on in.",
+    "Order at the till, then find a table."
+   ]
+  ]
+ },
+ "about": {
+  "h2": "Laid back, <em>properly good.</em>",
+  "big": "Drift is an independent coffee shop and brunch spot on East Street, all natural wood, green walls and plants.",
+  "paras": [
+   "The coffee is artisan, roasted by Horsham Coffee Roaster, and the tea is from Hoogly in Brighton. There are fresh fruit smoothies, milkshakes made with New Forest ice cream, and wine and beer if it's that sort of day.",
+   "The kitchen is known for its breakfast burrito. Sit inside, or out on the terrace when the sun's out."
+  ],
+  "photos": [
+   [
+    "inside",
+    "Inside Drift: wooden tables, green walls and shelves of plants"
+   ],
+   [
+    "latte",
+    "A latte in a coral cup"
+   ]
+  ],
+  "check": "We couldn't find your story online. A couple of lines about who's behind Drift would go well here. Also please check the roaster's name: the menu photo reads 'Hosham coffee', which we took to be Horsham Coffee Roaster."
+ },
+ "cards": {
+  "h2": "What people <em>come back for.</em>",
+  "items": [
+   {
+    "photo": "burrito",
+    "alt": "A grilled burrito with salad and a burrito bowl",
+    "title": "The breakfast burrito",
+    "text": "The one the reviews keep mentioning. There's a veggie one too, and an open burrito bowl."
+   },
+   {
+    "photo": "eggs",
+    "alt": "Poached eggs on buttered sourdough",
+    "title": "Brunch",
+    "text": "Eggs on sourdough, waffles with berries, paninis and bagels. Plenty for vegetarians."
+   },
+   {
+    "photo": "two-coffees",
+    "alt": "Two coffees with latte art in coral cups",
+    "title": "The coffee",
+    "text": "Artisan coffee, any of it over ice for 60p. Oat and other milks, syrups and honey are 50p."
+   },
+   {
+    "photo": "board",
+    "alt": "A sharing board with cheeses, olives and bread",
+    "title": "Stay a while",
+    "text": "A sharing board and a glass of something. There's a selection of wine and beers: ask at the till."
+   }
+  ]
+ },
+ "xmas": {
+  "eyebrow": "Christmas in Shoreham",
+  "h2": "A warm corner after <em>the Christmas shopping.</em>",
+  "paras": [
+   "Hot chocolate with whipped cream and marshmallows, a sticky chai, and somewhere to put the bags down."
+  ],
+  "photo": "latte",
+  "alt": "A latte in a coral cup on a dark table",
+  "check": "Please add your Christmas and New Year opening days, and any festive specials."
+ },
+ "find": {
+  "h2": "On East Street, <em>in the green building.</em>",
+  "addr": "8-10 East Street<br>Shoreham-by-Sea BN43 5ZE",
+  "lat": 50.831961,
+  "lon": -0.274212,
+  "steps": [
+   [
+    "Head for East Street",
+    "The paved shopping street in the centre of Shoreham."
+   ],
+   [
+    "Look for the dark green building",
+    "Pale pink panels upstairs and DRIFT in black letters on a timber sign."
+   ],
+   [
+    "Sit in or out",
+    "There's a terrace out front and plenty of room inside."
+   ],
+   [
+    "Step-free",
+    "The entrance and seating are wheelchair accessible, and there's a hearing loop."
+   ]
+  ],
+  "links": [
+   [
+    "Call 01273 231055",
+    "tel:01273231055"
+   ]
+  ],
+  "know": [
+   [
+    "Dogs.",
+    "Welcome, whatever the size."
+   ],
+   [
+    "Working?",
+    "It's a good spot for a laptop."
+   ],
+   [
+    "Ordering.",
+    "Order at the till."
+   ],
+   [
+    "Takeaway.",
+    "Everything can go with you."
+   ]
+  ]
+ },
+ "hours": {
+  "H": {},
+  "rows": [],
+  "note": "<b>Open today until 4pm</b>, according to Google.",
+  "check": "We could only see today's closing time on Google. Please give us your hours for each day."
+ },
+ "menu": {
+  "eyebrow": "Drinks",
+  "h2": "The drinks <em>menu</em>",
+  "cols": [
+   [
+    [
+     "Coffee",
+     [
+      [
+       "Espresso",
+       "£3.00"
+      ],
+      [
+       "Long black",
+       "£3.10"
+      ],
+      [
+       "Black americano",
+       "£3.20"
+      ],
+      [
+       "White americano",
+       "£3.40"
+      ],
+      [
+       "Latte",
+       "£3.60"
+      ],
+      [
+       "Cappuccino",
+       "£3.60"
+      ],
+      [
+       "Flat white",
+       "£3.40"
+      ],
+      [
+       "Cortado",
+       "£3.20"
+      ],
+      [
+       "Macchiato",
+       "£3.10"
+      ],
+      [
+       "Mocha",
+       "£3.80"
+      ],
+      [
+       "Babyccino",
+       "£1.00"
+      ]
+     ]
+    ],
+    [
+     "Tea",
+     [
+      [
+       "Hoogly tea",
+       "£3.00",
+       "English breakfast, Earl Grey, camomile, Berrylicious, green, rooibos, mint, vanilla chai, lemon and ginger"
+      ]
+     ]
+    ]
+   ],
+   [
+    [
+     "Not coffee",
+     [
+      [
+       "Sticky Prana chai latte",
+       "£4.20",
+       "Black tea, whole spices and honey"
+      ],
+      [
+       "Matcha latte",
+       "£4.00"
+      ],
+      [
+       "Hot chocolate",
+       "£3.70",
+       "Whipped cream and marshmallows +50p"
+      ],
+      [
+       "Kids' hot chocolate",
+       "£3.00"
+      ]
+     ]
+    ],
+    [
+     "Cold",
+     [
+      [
+       "Smoothies",
+       "£4.90",
+       "Serene Greens, Açai Kick, Pineapple Sunset or Raspberry Drifter"
+      ],
+      [
+       "Milkshakes",
+       "£4.90",
+       "New Forest ice cream and whole milk, seven flavours"
+      ],
+      [
+       "Folkington's juices",
+       "£3.20"
+      ],
+      [
+       "Cans",
+       "£2.60"
+      ],
+      [
+       "South Downs spring water",
+       "£2.25"
+      ],
+      [
+       "Kids' juice carton",
+       "£1.50"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "note": [
+   "Any coffee over ice: +60p",
+   "Alternative milk, syrups and honey are 50p each. Vegan milkshakes are available for 50p more."
+  ],
+  "check": "Prices are read from a customer's photo of your drinks menu on Google, so please check them. Your food menu still needs adding."
+ },
+ "gallery": {
+  "eyebrow": "A look round",
+  "h2": "A few <em>photos</em>",
+  "items": [
+   [
+    "room",
+    "Inside Drift with the counter and green walls",
+    "",
+    true
+   ],
+   [
+    "burrito",
+    "A burrito and a burrito bowl",
+    "Burrito"
+   ],
+   [
+    "waffle",
+    "A waffle with strawberries and blueberries",
+    "Waffles"
+   ],
+   [
+    "two-coffees",
+    "Two coffees"
+   ],
+   [
+    "eggs",
+    "Poached eggs on sourdough"
+   ],
+   [
+    "inside",
+    "Tables by the window"
+   ],
+   [
+    "board",
+    "A sharing board"
+   ]
+  ],
+  "check": "These photos are from your Google listing and most were taken by customers. For the real site we'd want your own photos, or the customers' OK."
+ },
+ "reviews": {
+  "rating": "4.5",
+  "count": "200",
+  "url": "https://www.google.com/maps/search/?api=1&query=Drift+Shoreham+8-10+East+Street+Shoreham-by-Sea",
+  "items": [
+   [
+    "Stuart Baldry",
+    "A lovely little breakfast on a rainy day was had at Drift. A lovely little cafe in Shoreham. They were happy to accept dogs, even tho ours are tiny 🐶 good service and good food, would recommend.",
+    5
+   ],
+   [
+    "Fiona Ruddle",
+    "How very lovely! First time at Drift in Shoreham.... It certainly won't be the last! Breakfast burrito was a huge success with 2 of our party. Panini &amp; sausage roll got rave reviews from the other 2. A large selection of drinks kept everyone happy! My favourite was that I got to choose a side salad! The food was fresh, beautifully presented &amp; delicious! The staff were friendly, courteous &amp; warm. I would highly recommend! Well done Drift &amp; thank you! Xx",
+    5
+   ],
+   [
+    "tung grace",
+    "Excellent food, atmosphere and super nice staff! We super love the coffee! All the food come come very fast and very hot. Highly recommend the burrito! Both brekkie and vege brekkie burrito are delicious with surprise! Enough portion as my brunch! Thank you the barista, very professional barista!",
+    5
+   ],
+   [
+    "Stathis Glykiotis",
+    "Best new place in town! Staff are friendly and attentive. A great selection of food and drinks. We ordered a breakfast Burrito, Salmon Bagel with a Mocha Iced Coffee and Super Green Smoothy. Everything was delicious, the breakfast Burrito is a total game changer and the salsa really packs it with flavour! Lovely outdoor seating area especially on a sunny day, but if you'd prefer to stay away from the sun then the inside of this place is perfect for the occasion, a laid back feeling from all the natural wood and green plant decorations.",
+    5
+   ],
+   [
+    "sidney",
+    "great vibe and the food was really good! i had the open burrito bowl and it was beautifully presented and tasted really good (that’s coming from someone who detests avocado btw). would definitely come again as it’s a nice brunch spot with lots of vegetarian options :-)",
+    4
+   ],
+   [
+    "Freya Davies",
+    "Stopped for lunch and coffee on Thursday, the breakfast wrap and the burrito bowl were both incredible! The passion smoothie was also delicious, so we came back today for more coffee and pastries too. Service is quick and friendly and a lovely atmosphere too :)",
+    5
+   ]
+  ]
+ },
+ "footer": [
+  "8-10 East Street, Shoreham-by-Sea BN43 5ZE · <a href=\"tel:01273231055\">01273 231055</a>",
+  "Dogs welcome · Terrace · Coffee, food and drinks"
+ ],
+ "credit": "Photos are from Drift's Google listing."
+}
