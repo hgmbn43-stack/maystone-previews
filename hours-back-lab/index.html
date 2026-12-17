@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hours Back Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#0b1629;--soft:#5b6a82;--line:#e3e9ef;--navy:#0b1629;--navy2:#12213a;--teal:#14d6b8;--tealink:#0a8f7b;--tealbg:#e3f8f4;--bad:#c2412f;--sh:0 1px 2px #0b162910,0 8px 24px #0b16290d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border-radius:14px;min-height:46px;padding:10px 20px;border:1px solid var(--line);background:var(--card);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.tag{font-size:14px;color:var(--soft)}
+.o{display:inline-block;width:14px;height:14px;border:3px solid var(--teal);border-radius:50%;margin-inline:1px;vertical-align:-1px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* auth */
+#auth{min-height:100vh;background:var(--navy);color:#eef3f8}
+#auth.on{display:grid;place-items:center;padding:24px}
+.authbox{width:min(440px,100%)}
+.authbox .brand{font:800 26px "Inter Tight",sans-serif;margin-bottom:28px;text-align:center}
+.authbox .card{color:var(--ink)}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;min-height:40px}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:var(--sh)}
+.f label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+
+/* top */
+.top{position:sticky;top:0;z-index:5;background:#f6f8faee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px;margin:0 auto;padding:12px max(16px,4vw);display:flex;align-items:center;gap:14px}
+.top .brand{font:800 19px "Inter Tight",sans-serif;cursor:pointer}
+.top .sp{flex:1}
+.top button{min-height:38px;padding:6px 14px;font-size:14px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px max(16px,4vw) 120px}
+
+/* home */
+.hero{background:var(--navy);color:#eef3f8;border-radius:26px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:28px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:900}
+.hero p{color:#b9c6d8;margin:10px 0 0}
+.ring{width:110px;height:110px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .bg{stroke:#1f3150}.ring .fg{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset 1s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px "Inter Tight",sans-serif}
+.mod{margin-bottom:26px}
+.mod h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mod h2 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--teal);font-size:14px;color:var(--tealink)}
+.mod.locked h2{color:var(--soft)}.mod.locked h2 span{border-color:var(--line);color:var(--soft)}
+.ls{display:grid;gap:10px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:16px 18px;border:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;font-weight:400}
+.li strong{display:block;font-weight:600}
+.li .st{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--soft);white-space:nowrap}
+.li.done .st{background:var(--tealbg);color:var(--tealink)}
+.soon{padding:16px 18px;border:2px dashed var(--line);border-radius:18px;color:var(--soft)}
+
+/* lesson */
+.eyebrow{display:inline-block;font-weight:600;font-size:14px;color:var(--tealink);background:var(--tealbg);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+#lesson h1{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin-bottom:24px}
+.blk{margin-bottom:22px}
+.blk h3{font-size:22px;margin-bottom:8px}
+.blk p{margin:0;font-size:17px;max-width:66ch}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:14px 16px}
+.pts li b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--teal);font:700 13px "Inter Tight",sans-serif;color:var(--tealink)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.cards div{background:var(--navy);color:#eef3f8;border-radius:18px;padding:22px}
+.cards b{display:block;font:800 24px "Inter Tight",sans-serif;color:var(--teal);margin-bottom:6px}
+.vid{background:var(--navy);color:#eef3f8;border-radius:22px;padding:24px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center}
+.vid i{width:72px;height:72px;border-radius:50%;border:4px solid var(--teal);display:grid;place-items:center}
+.vid i::after{content:"";width:20px;height:24px;background:var(--teal);clip-path:polygon(0 0,100% 50%,0 100%);margin-left:5px}
+.vid a{color:var(--teal);font-weight:700}
+.vid p{color:#b9c6d8;font-size:15px}
+.tip{display:flex;gap:12px;padding:16px 18px;border-radius:16px;background:var(--tealbg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{text-align:right;font:800 18px "Inter Tight",sans-serif}
+.bar{height:10px;background:var(--line);border-radius:5px;grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.q{background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:24px;margin-bottom:14px}
+.q h3{font-size:19px;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-weight:500;background:var(--bg);border:2px solid transparent}
+.opt.right{background:var(--teal);color:#0b1629}
+.opt.wrong{border-color:var(--bad)}
+.why{display:none;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#eef3f8;font-size:15px}
+.q.answered .why{display:block}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#f6f8faee;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.foot .in{max-width:1040px;margin:0 auto;padding:12px max(16px,4vw);display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* admin */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<section id="auth" class="view">
+  <div class="authbox">
+    <div class="brand">H<span class="o"></span>urs Back Lab</div>
+    <div class="card">
+      <div class="tabs"><button id="tIn" aria-pressed="true">Log in</button><button id="tUp" aria-pressed="false">Join with code</button></div>
+      <form class="f" id="authForm">
+        <div id="upOnly" hidden>
+          <label for="name">Your name</label><input id="name" autocomplete="name">
+          <label for="code">Invite code (from the Skool group)</label><input id="code" autocomplete="off">
+        </div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+        <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+        <button class="go" style="width:100%;margin-top:18px" id="authBtn" type="submit">Log in</button>
+        <div class="err" id="authErr"></div>
+        <button type="button" id="forgot" style="border:0;background:none;padding:0;min-height:0;color:var(--soft);font-weight:500;font-size:14px">Forgot password?</button>
+      </form>
+    </div>
+    <p class="tag" style="color:#8fa3bd;text-align:center;margin-top:16px">Your progress and anything you submit is saved and can be seen by the Hours Back team.</p>
+  </div>
+</section>
+
+<div id="appShell" hidden>
+  <div class="top"><div class="in">
+    <div class="brand" id="homeLink">H<span class="o"></span>urs Back</div>
+    <span class="sp"></span>
+    <button id="adminBtn" hidden>Students</button>
+    <button id="outBtn">Log out</button>
+  </div></div>
+
+  <section id="home" class="view wrap">
+    <div class="hero">
+      <div><h1 id="hello">Welcome back</h1><p>Pick up where you left off. Each lesson takes 5–15 minutes.</p></div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg><b id="pct">0%</b></div>
+    </div>
+    <div id="mods"></div>
+  </section>
+
+  <section id="lesson" class="view wrap"></section>
+
+  <section id="admin" class="view wrap">
+    <h1 style="font-size:36px;margin-bottom:6px">Students</h1>
+    <p class="tag" style="margin-bottom:18px" id="adminSum"></p>
+    <div class="card scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Lessons done</th><th>Quiz score</th><th>Last active</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+  </section>
+
+  <div class="foot" id="foot" hidden><div class="in"><button id="backBtn">← All lessons</button><span class="tag" id="qCount"></span><button class="go" id="doneBtn">Mark complete ✓</button></div></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, collectionGroup, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
+import { MODULES, LESSONS } from "./lessons.js";
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user = null, profile = null, progress = {}, current = null, answers = {};
+
+function show(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); $('foot').hidden = id !== 'lesson'; scrollTo(0,0); }
+
+// ---------- auth ----------
+let mode = 'in';
+function setMode(m){ mode = m; $('tIn').setAttribute('aria-pressed', m==='in'); $('tUp').setAttribute('aria-pressed', m==='up'); $('upOnly').hidden = m!=='up'; $('authBtn').textContent = m==='in' ? 'Log in' : 'Create my account'; $('pw').autocomplete = m==='in' ? 'current-password' : 'new-password'; $('authErr').textContent=''; }
+$('tIn').onclick = () => setMode('in'); $('tUp').onclick = () => setMode('up');
+const nice = e => ({'auth/invalid-credential':'Email or password is wrong.','auth/email-already-in-use':'That email already has an account. Log in instead.','auth/weak-password':'Use at least 6 characters for your password.','auth/invalid-email':'That email doesn\'t look right.','permission-denied':'That invite code isn\'t right. Check the Skool group.'}[e.code] || 'Something went wrong. Try again.');
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault(); const email = $('email').value.trim(), pw = $('pw').value; $('authErr').textContent=''; $('authBtn').disabled = true;
+  try {
+    if (mode === 'in') { await signInWithEmailAndPassword(auth, email, pw); }
+    else {
+      const name = $('name').value.trim(), code = $('code').value.trim();
+      if (!name || !code) throw { code: 'x', message: 'Add your name and the invite code.' };
+      const cred = await createUserWithEmailAndPassword(auth, email, pw);
+      try { await setDoc(doc(db,'users',cred.user.uid), { name, email, code, createdAt: serverTimestamp() }); }
+      catch (err) { await cred.user.delete().catch(()=>{}); throw err; }
+      if (email.toLowerCase() === ADMIN_EMAIL) sendEmailVerification(cred.user).catch(()=>{});
+      await boot(cred.user);
+    }
+  } catch (err) { $('authErr').textContent = err.message && err.code==='x' ? err.message : nice(err); }
+  $('authBtn').disabled = false;
+});
+$('forgot').onclick = async () => { const email = $('email').value.trim(); if (!email) { $('authErr').textContent = 'Type your email first.'; return; } try { await sendPasswordResetEmail(auth, email); $('authErr').textContent = 'Reset link sent. Check your email.'; } catch(e){ $('authErr').textContent = nice(e); } };
+$('outBtn').onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, u => { if (u) boot(u); else { user=null; $('appShell').hidden = true; show('auth'); } });
+
+async function boot(u){
+  user = u;
+  const p = await getDoc(doc(db,'users',u.uid)).catch(()=>null);
+  if (!p || !p.exists()) { if (mode==='up') return; $('authErr').textContent = 'This account hasn\'t joined with an invite code yet.'; await signOut(auth); return; }
+  profile = p.data();
+  const snap = await getDocs(collection(db,'users',u.uid,'progress')).catch(()=>({forEach(){}}));
+  progress = {}; snap.forEach(d => progress[d.id] = d.data());
+  $('appShell').hidden = false; $('adminBtn').hidden = (u.email||'').toLowerCase() !== ADMIN_EMAIL;
+  renderHome(); show('home');
+}
+
+// ---------- home ----------
+function renderHome(){
+  $('hello').textContent = `Welcome back, ${profile.name.split(' ')[0]}`;
+  const done = LESSONS.filter(l => progress[l.id]?.done).length, pct = Math.round(done / LESSONS.length * 100);
+  $('pct').textContent = pct + '%'; requestAnimationFrame(() => $('ringFg').style.strokeDashoffset = 314.2 * (1 - pct/100));
+  $('mods').innerHTML = MODULES.map(m => {
+    const ls = LESSONS.filter(l => l.module === m.n);
+    const body = m.open && ls.length ? `<div class="ls">${ls.map(l => { const d = progress[l.id]?.done; return `<button class="li${d?' done':''}" data-l="${l.id}"><span><strong>${esc(l.title)}</strong><span class="tag">${l.minutes} min</span></span><span class="st">${d?'Done ✓':'Start →'}</span></button>`; }).join('')}</div>` : `<div class="soon">Coming soon</div>`;
+    return `<div class="mod${m.open&&ls.length?'':' locked'}"><h2><span>${m.n}</span>${esc(m.title)}</h2>${body}</div>`;
+  }).join('');
+}
+$('mods').addEventListener('click', e => { const b = e.target.closest('.li'); if (b) openLesson(b.dataset.l); });
+$('homeLink').onclick = () => { renderHome(); show('home'); };
+$('backBtn').onclick = () => { renderHome(); show('home'); };
+
+// ---------- lesson ----------
+function openLesson(id){
+  current = LESSONS.find(l => l.id === id); answers = { ...(progress[id]?.answers || {}) };
+  const mod = MODULES.find(m => m.n === current.module);
+  let qn = 0;
+  const html = current.blocks.map(b => {
+    if (b.type==='text') return `<div class="blk">${b.title?`<h3>${esc(b.title)}</h3>`:''}<p>${esc(b.body)}</p></div>`;
+    if (b.type==='points') return `<div class="blk">${b.title?`<h3>${esc(b.title)}</h3>`:''}<ul class="pts">${b.items.map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ul></div>`;
+    if (b.type==='cards') return `<div class="blk cards">${b.items.map(c=>`<div><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join('')}</div>`;
+    if (b.type==='tip') return `<div class="blk tip"><strong>Tip</strong><span>${esc(b.body)}</span></div>`;
+    if (b.type==='video') return `<div class="blk vid"><i></i><div><h3 style="font-size:20px">${esc(b.label)}</h3>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">Open the video ↗</a>`:''}<p>${esc(b.note||'')}</p></div></div>`;
+    if (b.type==='bars'){ const mx = Math.max(...b.items.map(x=>x[1])); return `<div class="blk card"><h3>${esc(b.title)}</h3>${b.items.map(x=>`<div class="row"><span>${esc(x[0])}</span><span>${x[1]}h</span><div class="bar"><i style="width:${x[1]/mx*100}%"></i></div></div>`).join('')}</div>`; }
+    if (b.type==='quiz') return `<div class="blk"><h3 style="margin-bottom:12px">Check yourself</h3>${b.questions.map(q => { const k = 'q'+(qn++); return `<div class="q" data-k="${k}" data-ans="${q.ans}"><h3>${esc(q.q)}</h3><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="why">${esc(q.why)}</div></div>`; }).join('')}</div>`;
+    return '';
+  }).join('');
+  $('lesson').innerHTML = `<span class="eyebrow">Module ${mod.n} · ${esc(mod.title)}</span><h1>${esc(current.title)}</h1>${html}`;
+  $('lesson').querySelectorAll('.q').forEach(q => { if (q.dataset.k in answers) mark(q, answers[q.dataset.k]); });
+  updateFoot(); show('lesson');
+}
+function mark(q, i){ q.classList.add('answered'); const ans = +q.dataset.ans; q.querySelectorAll('.opt').forEach((b,j)=>{ b.disabled = true; if (j===ans) b.classList.add('right'); else if (j===i) b.classList.add('wrong'); }); }
+$('lesson').addEventListener('click', async e => {
+  const b = e.target.closest('.opt'); if (!b) return; const q = b.closest('.q'); if (q.classList.contains('answered')) return;
+  const i = +b.dataset.i; answers[q.dataset.k] = i; mark(q, i); updateFoot(); save(false);
+});
+const qTotal = () => $('lesson').querySelectorAll('.q').length;
+const qRight = () => [...$('lesson').querySelectorAll('.q')].filter(q => answers[q.dataset.k] === +q.dataset.ans).length;
+function updateFoot(){ const t = qTotal(), a = Object.keys(answers).length; $('qCount').textContent = t ? `${a}/${t} answered · ${qRight()} right` : ''; $('doneBtn').disabled = a < t; $('doneBtn').textContent = progress[current.id]?.done ? 'Completed ✓' : 'Mark complete ✓'; }
+async function save(done){
+  const data = { answers, right: qRight(), total: qTotal(), done: done || !!progress[current.id]?.done, updatedAt: serverTimestamp() };
+  progress[current.id] = { ...data };
+  try { await setDoc(doc(db,'users',user.uid,'progress',current.id), data); } catch(e) { console.log('save failed', e); }
+}
+$('doneBtn').onclick = async () => { await save(true); updateFoot(); renderHome(); show('home'); };
+
+// ---------- admin ----------
+$('adminBtn').onclick = async () => {
+  show('admin'); $('adminRows').innerHTML = '<tr><td colspan="6">Loading…</td></tr>';
+  try {
+    const us = await getDocs(collection(db,'users')), pg = await getDocs(collectionGroup(db,'progress'));
+    const by = {}; pg.forEach(d => { const uid = d.ref.parent.parent.id; (by[uid] ||= []).push(d.data()); });
+    const rows = []; us.forEach(d => { const u = d.data(), p = by[d.id] || [], done = p.filter(x=>x.done).length, r = p.reduce((a,x)=>a+(x.right||0),0), t = p.reduce((a,x)=>a+(x.total||0),0), last = p.map(x=>x.updatedAt?.toDate?.()).filter(Boolean).sort((a,b)=>b-a)[0];
+      rows.push({ u, done, score: t ? Math.round(r/t*100)+'%' : '–', joined: u.createdAt?.toDate?.(), last }); });
+    rows.sort((a,b)=>(b.last||0)-(a.last||0));
+    const fmt = d => d ? d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '–';
+    $('adminSum').textContent = `${rows.length} students · ${rows.filter(r=>r.done>0).length} have finished at least one lesson`;
+    $('adminRows').innerHTML = rows.map(r => `<tr><td>${esc(r.u.name)}</td><td>${esc(r.u.email)}</td><td>${fmt(r.joined)}</td><td>${r.done}/${LESSONS.length}</td><td>${r.score}</td><td>${fmt(r.last)}</td></tr>`).join('') || '<tr><td colspan="6">No students yet.</td></tr>';
+  } catch(e) { $('adminRows').innerHTML = '<tr><td colspan="6">Couldn\'t load students. Your email may need verifying first (check your inbox).</td></tr>'; }
+};
+</script>
+</body>
+</html>
