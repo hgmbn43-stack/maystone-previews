@@ -51,6 +51,15 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Questions students ask the coach, so Harvey can see where people get stuck.
+    match /questions/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && request.resource.data.q is string && request.resource.data.q.size() <= 1000;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
     // Lets the admin page read everyone's progress in one go.
     match /{path=**}/progress/{lessonId} {
       allow read: if isAdmin();

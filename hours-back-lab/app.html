@@ -1545,7 +1545,8 @@ function answer(q){q=q.toLowerCase();for(const [r,a] of [...KB,...EXTRA])if(r.te
 function botSay(box,t){const m=document.createElement('div');m.className='cm bot typing';m.textContent='…';$(box).appendChild(m);$(box).scrollTop=1e6;setTimeout(()=>{m.classList.remove('typing');m.textContent=t;$(box).scrollTop=1e6},650)}
 function meSay(box,t){const m=document.createElement('div');m.className='cm me';m.textContent=t;$(box).appendChild(m);$(box).scrollTop=1e6}
 const HIST={};
-function coachCtx(){const P=typeof prod!=='undefined'&&prod?PRODS.find(p=>p.id===prod):null;let c='Page: '+(PNAME[curView()]||curView())+'.';
+function coachCtx(){const C=window.hbCourse?'COURSE OUTLINE (point students to lessons by number):\n'+window.hbCourse+'\n\n':'';return C+coachCtx2()}
+function coachCtx2(){const P=typeof prod!=='undefined'&&prod?PRODS.find(p=>p.id===prod):null;let c='Page: '+(PNAME[curView()]||curView())+'.';
  if(P){c+=`\nBuilding: ${pkgName||P.n} (${tierOf(P)}). What it does: ${P.d}\nStage: ${['choosing','planning','building','packaging and selling'][sStage]}.\nSelling to: ${PL.type||'-'}${PL.biz?', starting with '+PL.biz:''}. Problem costs them ${PL.hrs||'?'}h/week at £${PL.rate||'?'}/h. Their price: £${PL.setup||0} setup + £${PL.monthly||0}/month.\nSteps: ${P.steps.map((s,i)=>(stepDone.has(i)?'[done] ':'[ ] ')+s[0]).join('; ')}`;
  const notes=Object.entries(PL.notes||{}).filter(([k,v])=>v).map(([k,v])=>`Step ${+k+1} notes: ${v}`).join('\n');if(notes)c+='\n'+notes}
  return c}
@@ -1553,7 +1554,7 @@ function ask(box,q){if(!q.trim())return;meSay(box,q);
  if(!window.hbLive||hbLive.coachOff){botSay(box,answer(q));return}
  const h=HIST[box]||(HIST[box]=[]);h.push({role:'user',content:q});
  const m=document.createElement('div');m.className='cm bot typing';m.textContent='…';$(box).appendChild(m);$(box).scrollTop=1e6;
- hbLive.coach(h,coachCtx()).then(r=>{m.classList.remove('typing');m.textContent=r;h.push({role:'assistant',content:r});$(box).scrollTop=1e6})
+ hbLive.coach(h,coachCtx()).then(r=>{m.classList.remove('typing');m.textContent=r;h.push({role:'assistant',content:r});$(box).scrollTop=1e6;if(h.length>30)h.splice(0,h.length-30);hbLive.saveChats(HIST);hbLive.logQ(q)})
  .catch(e=>{m.classList.remove('typing');m.textContent=e.message||'The coach is having a moment. Try again.';h.pop()})}
 function setSugg(c,target='csugg',box='cmsgs'){const el=$(target);if(!el)return;el.innerHTML=(SUGG[c]||SUGG.home).map(s=>`<button type="button">${s}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(box,b.textContent))}
 {const back=loadS();sRender();ctx();if(back){const P=PRODS.find(p=>p.id===prod);botSay('cmsgs',`Welcome back. You're on "${pkgName||P.n}", ${stepDone.size} of ${P.steps.length} steps done. Carry on where you left off.`)}else botSay('cmsgs','Alright, I\'m your build coach. You\'re building one thing you can sell to loads of businesses. Start by picking what to build. Not sure? Just ask.');}
@@ -1640,7 +1641,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, getDocs, collection, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig, COACH_URL } from "./firebase-config.js";
+import { MODULES, LESSONS } from "./lessons.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+window.hbCourse=MODULES.map(m=>{const ls=LESSONS.filter(l=>l.module===m.n);return `Module ${m.n}: ${m.title}${ls.length?'':' (coming soon)'}`+ls.map((l,i)=>{const pts=l.blocks.filter(b=>b.type==='points').flatMap(b=>b.items).slice(0,7).map(x=>String(x).replace(/<[^>]+>/g,''));return `\n  ${m.n}.${i+1} ${l.title}${pts.length?': '+pts.join('; '):''}`}).join('')}).join('\n')+'\nLab tools: Training Menu (50 practice businesses), Find It in the Wild, Role Breakdown, Build Studio (Proven plays, Quick wins, Big and Mega systems; Plan prices it and writes the pitch; each step writes a prompt; sales kit), My Builds (submit for review), Sell & Scale (Maystone can sell builds for a commission), My Business (1-to-1 with Harvey).';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 onAuthStateChanged(auth,async u=>{
  if(!u){location.replace('./');return}
@@ -1653,6 +1656,8 @@ onAuthStateChanged(auth,async u=>{
  window.hbLive={
   save(state){clearTimeout(tmr);tmr=setTimeout(()=>setDoc(doc(db,'users',u.uid,'studio','state'),{...JSON.parse(JSON.stringify(state)),updatedAt:serverTimestamp()}).catch(()=>{}),800)},
   async submit(b){await addDoc(collection(db,'submissions'),{...b,uid:u.uid,student:name,email:u.email,status:'waiting',score:null,feedback:'',createdAt:serverTimestamp()})},
+  saveChats(H){const out={};for(const k in H)out[k]=JSON.stringify(H[k].slice(-30));setDoc(doc(db,'users',u.uid,'studio','chats'),out).catch(()=>{})},
+  logQ(q){let P=null;try{P=prod?PRODS.find(p=>p.id===prod):null}catch(e){}addDoc(collection(db,'questions'),{uid:u.uid,student:name,q:String(q).slice(0,1000),page:(document.querySelector('.view.on')||{}).id||'',build:P?P.n:'',createdAt:serverTimestamp()}).catch(()=>{})},
   async request(r){await addDoc(collection(db,'requests'),{...r,uid:u.uid,student:name,email:u.email,status:'new',createdAt:serverTimestamp()})},
   async coach(history,context){
    if(!COACH_URL)throw new Error('The AI coach is being switched on. For now, use the example answers or bring it to the weekly call.');
@@ -1664,6 +1669,11 @@ onAuthStateChanged(auth,async u=>{
  // load saved Studio progress
  const st=await getDoc(doc(db,'users',u.uid,'studio','state')).catch(()=>null);
  if(st&&st.exists()){const d=st.data();delete d.updatedAt;window.applyS&&applyS(d)}
+ // load saved coach chats
+ const ch=await getDoc(doc(db,'users',u.uid,'studio','chats')).catch(()=>null);
+ if(ch&&ch.exists()){const d=ch.data();for(const box in d){let arr=[];try{arr=JSON.parse(d[box])}catch(e){}const el=document.getElementById(box);if(!el||!arr.length)continue;HIST[box]=arr;
+  const sep=document.createElement('div');sep.className='cm bot';sep.style.opacity='.6';sep.textContent='Earlier chat';el.appendChild(sep);
+  arr.forEach(m=>{const e=document.createElement('div');e.className='cm '+(m.role==='user'?'me':'bot');e.textContent=m.content;el.appendChild(e)});el.scrollTop=1e6}}
  // load my submissions into My Builds
  const qs=await getDocs(query(collection(db,'submissions'),where('uid','==',u.uid))).catch(()=>null);
  if(qs){const t=document.getElementById('myb');const rows=[];qs.forEach(d=>rows.push(d.data()));rows.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));

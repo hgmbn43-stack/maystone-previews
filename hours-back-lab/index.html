@@ -152,6 +152,12 @@ th{font-size:13px;color:var(--soft);font-weight:600}
     <div class="card scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Lessons done</th><th>Quiz score</th><th>Last active</th></tr></thead><tbody id="adminRows"></tbody></table></div>
     <h2 style="margin:30px 0 10px">Builds to review</h2>
     <div class="card scroll"><table><thead><tr><th>Student</th><th>Build</th><th>For</th><th>Progress</th><th>Score /10</th><th>Feedback</th><th></th></tr></thead><tbody id="subRows"></tbody></table></div>
+    <h2 style="margin:30px 0 10px">Quiet students</h2>
+    <p class="tag" style="margin-bottom:10px">Nothing done in the last 7 days. Tap Nudge to open a ready-written email.</p>
+    <div class="card scroll"><table><thead><tr><th>Student</th><th>Last active</th><th>Lessons done</th><th></th></tr></thead><tbody id="quietRows"></tbody></table></div>
+    <h2 style="margin:30px 0 10px">What students are asking the coach</h2>
+    <p class="tag" style="margin-bottom:10px">Newest first. Use these for lesson ideas and the weekly call.</p>
+    <div class="card scroll"><table><thead><tr><th>When</th><th>Student</th><th>Question</th><th>Building</th></tr></thead><tbody id="qRows"></tbody></table></div>
     <h2 style="margin:30px 0 10px">Call requests</h2>
     <div class="card scroll"><table><thead><tr><th>Student</th><th>Type</th><th>With</th><th>Slot</th><th>Details</th><th>Status</th></tr></thead><tbody id="reqRows"></tbody></table></div>
   </section>
@@ -163,7 +169,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, getDocs, updateDoc, collection, collectionGroup, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAIL, COACH_URL } from "./firebase-config.js";
 import { MODULES, LESSONS } from "./lessons.js";
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
@@ -278,13 +284,26 @@ async function loadReview(){
     const ss = await getDocs(collection(db,'submissions')); const subs=[]; ss.forEach(d=>subs.push({id:d.id,...d.data()}));
     subs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     $('subRows').innerHTML = subs.map(b=>`<tr><td>${esc(b.student)}<br><span class="tag">${esc(b.email)}</span></td><td><strong>${esc(b.name)}</strong><br><span class="tag">${esc(b.product)} · ${esc(b.price)}</span></td><td>${esc(b.type)}${b.biz?'<br><span class="tag">'+esc(b.biz)+'</span>':''}</td><td>${esc(b.steps)}</td>
-      <td><input data-s="${b.id}" type="number" min="0" max="10" step="0.1" value="${b.score??''}" style="width:70px"></td><td><textarea data-f="${b.id}" rows="2" style="width:220px">${esc(b.feedback||'')}</textarea></td><td><button class="go" data-save="${b.id}">Save</button></td></tr>`).join('') || '<tr><td colspan="7">No builds sent in yet.</td></tr>';
+      <td><input data-s="${b.id}" type="number" min="0" max="10" step="0.1" value="${b.score??''}" style="width:70px"></td><td><textarea data-f="${b.id}" rows="2" style="width:220px">${esc(b.feedback||'')}</textarea></td><td><button class="go" data-ai="${b.id}" style="margin-bottom:6px">Draft with AI</button><br><button class="go" data-save="${b.id}">Save</button></td></tr>`).join('') || '<tr><td colspan="7">No builds sent in yet.</td></tr>';
+    $('subRows').querySelectorAll('[data-ai]').forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.ai,b=subs.find(x=>x.id===id);btn.disabled=true;btn.textContent='Thinking…';
+      try{if(!COACH_URL)throw new Error('Coach not switched on');const t=await user.getIdToken();const r=await fetch(COACH_URL+'/review',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({build:b})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Failed');
+        $('subRows').querySelector(`[data-s="${id}"]`).value=j.score;$('subRows').querySelector(`[data-f="${id}"]`).value=j.feedback;btn.textContent='Drafted ✓ (check, then Save)'}catch(e){btn.textContent=e.message.slice(0,40)}btn.disabled=false});
     $('subRows').querySelectorAll('[data-save]').forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.save,sc=$('subRows').querySelector(`[data-s="${id}"]`).value,fb=$('subRows').querySelector(`[data-f="${id}"]`).value;btn.disabled=true;
       try{await updateDoc(doc(db,'submissions',id),{score:sc===''?null:Number(sc),feedback:fb,status:sc===''?'waiting':(Number(sc)>=8?'Ready for Maystone':Number(sc)>=6?'Rated':'Improve it')});btn.textContent='Saved ✓'}catch(e){btn.textContent='Failed'}btn.disabled=false});
     const rs = await getDocs(collection(db,'requests')); const reqs=[]; rs.forEach(d=>reqs.push({id:d.id,...d.data()}));
     reqs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     $('reqRows').innerHTML = reqs.map(r=>`<tr><td>${esc(r.student)}<br><span class="tag">${esc(r.email)}</span></td><td>${r.type==='one-to-one'?'1-to-1 (paid)':'Maystone call'}</td><td>${esc(r.with)}</td><td>${esc(r.slot)}</td><td>${esc(r.details)}</td>
       <td><select data-r="${r.id}">${['new','confirmed','done','cancelled'].map(o=>`<option ${o===r.status?'selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No requests yet.</td></tr>';
+    const qs = await getDocs(collection(db,'questions')).catch(()=>null); const qa=[]; if(qs) qs.forEach(d=>qa.push(d.data()));
+    qa.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const fmtT = s => s ? new Date(s*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '–';
+    $('qRows').innerHTML = qa.slice(0,150).map(x=>`<tr><td>${fmtT(x.createdAt?.seconds)}</td><td>${esc(x.student)}</td><td>${esc(x.q)}</td><td>${esc(x.build||'–')}</td></tr>`).join('') || '<tr><td colspan="4">No questions yet.</td></tr>';
+    const us2 = await getDocs(collection(db,'users')), pg2 = await getDocs(collectionGroup(db,'progress')); const last={}, done={};
+    pg2.forEach(d=>{const uid=d.ref.parent.parent.id,x=d.data(),t=x.updatedAt?.toDate?.();if(t&&(!last[uid]||t>last[uid]))last[uid]=t;if(x.done)done[uid]=(done[uid]||0)+1});
+    qa.forEach(x=>{const t=x.createdAt?.toDate?.();if(t&&(!last[x.uid]||t>last[x.uid]))last[x.uid]=t});
+    const week=Date.now()-7*864e5, quiet=[]; us2.forEach(d=>{const u=d.data();if(u.email===ADMIN_EMAIL)return;const l=last[d.id]||u.createdAt?.toDate?.();if(!l||l.getTime()<week)quiet.push({u,l,dn:done[d.id]||0})});
+    const nudge = (u,dn) => { const f=(u.name||'').split(' ')[0]||'mate'; const body=`Alright ${f},\n\nHaven't seen you in the Lab for a bit, so just checking in. ${dn?`You've done ${dn} lesson${dn>1?'s':''} so far, nice one.`:`You haven't started the lessons yet, so no stress, start with lesson 1. It's 6 minutes.`}\n\nYour next step: ${dn<4?'finish Module 1 and do the 10 worst jobs homework':dn<11?'finish Module 2 and do your first real Hours Audit':'go to the Build Studio and pick your first quick win from Proven plays'}.\n\nStuck on anything? Reply to this or bring it to the weekly call.\n\nHarvey`; return `mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent('Quick one from Harvey')}&body=${encodeURIComponent(body)}`; };
+    $('quietRows').innerHTML = quiet.map(q=>`<tr><td>${esc(q.u.name)}<br><span class="tag">${esc(q.u.email)}</span></td><td>${q.l?q.l.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Never'}</td><td>${q.dn}</td><td><a class="go" style="text-decoration:none;padding:8px 12px;border-radius:10px;display:inline-block" href="${nudge(q.u,q.dn)}">Nudge</a></td></tr>`).join('') || '<tr><td colspan="4">Everyone has been active this week.</td></tr>';
     $('reqRows').querySelectorAll('[data-r]').forEach(sel=>sel.onchange=()=>updateDoc(doc(db,'requests',sel.dataset.r),{status:sel.value}).catch(()=>alert('Couldn\'t save')));
   } catch(e) { $('subRows').innerHTML = '<tr><td colspan="7">Couldn\'t load. The new database rules may not be published yet.</td></tr>'; }
 }

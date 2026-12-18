@@ -75,6 +75,37 @@ const json = (obj, status, headers) =>
 
 function clip(s, n) { return String(s || '').slice(0, n); }
 
+
+const REVIEW = `You review automation builds that students of the Hours Back course send in. Score each build out of 10 and write short feedback in Harvey's voice: friendly, direct, British, honest.
+
+Score on four things, equally: Usefulness (does it fix a real, costly problem for this type of business?), Looks (would an owner trust it?), Works (are the steps complete and tested?), Would pay (is the price fair for the hours saved?).
+8 or more means it could be sold, and Maystone might sell it. 6 to 7.9 means good but needs work. Under 6 means improve it first.
+
+Feedback: 2 to 4 short sentences. Say what's good, then the one or two most important things to fix. Never promise they'll make money.
+Reply with JSON only, nothing else: {"score": number with one decimal, "feedback": "text"}`;
+
+async function review(req, env, h, user) {
+  if (user.email !== 'harvey@maystone.uk' || user.email_verified !== true) return json({ error: 'Only Harvey can run reviews.' }, 403, h);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: 'Bad request' }, 400, h); }
+  const b = body.build || {};
+  const summary = ['Build name', 'name', 'Product', 'product', 'Tier', 'tier', 'Selling to', 'type', 'First business', 'biz', 'Steps done', 'steps', 'Price', 'price', 'Notes', 'notes']
+    .reduce((a, x, i, arr) => i % 2 ? a : a + `${x}: ${clip(b[arr[i + 1]], 1500) || '-'}\n`, '');
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 400, system: REVIEW, messages: [{ role: 'user', content: summary }] })
+  });
+  if (!r.ok) return json({ error: 'Review failed. Try again.' }, 502, h);
+  const out = await r.json();
+  const text = (out.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+  const m = text.match(/\{[\s\S]*\}/);
+  try {
+    const j = JSON.parse(m ? m[0] : text);
+    return json({ score: Math.max(0, Math.min(10, Math.round(Number(j.score) * 10) / 10)), feedback: String(j.feedback || '') }, 200, h);
+  } catch { return json({ error: 'Review came back in the wrong format. Try again.' }, 502, h); }
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -89,6 +120,7 @@ export default {
     } catch (e) {
       return json({ error: 'Please log in to the Lab again.' }, 401, h);
     }
+    if (new URL(req.url).pathname === '/review') return review(req, env, h, user);
 
     // 2. Daily limit per student
     const limit = Number(env.DAILY_LIMIT || 40);
@@ -108,7 +140,7 @@ export default {
       .map(m => ({ role: m.role, content: clip(m.content, 4000) }));
     while (messages.length && messages[0].role !== 'user') messages.shift();
     if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'No question' }, 400, h);
-    const context = clip(body.context, 3000);
+    const context = clip(body.context, 8000);
 
     // 4. Ask Claude
     const r = await fetch('https://api.anthropic.com/v1/messages', {
