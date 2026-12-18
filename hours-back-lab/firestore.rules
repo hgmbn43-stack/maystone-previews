@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'harvey@maystone.uk' && request.auth.token.email_verified == true;
+    }
+
+    // Invite code lives here. Nobody can read or change it from the site.
+    match /config/{doc} { allow read, write: if false; }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'code', 'createdAt'])
+        && request.resource.data.code == get(/databases/$(database)/documents/config/invite).data.code;
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow update, delete: if false;
+
+      match /studio/{docId} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow write: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/users/$(uid))
+          && request.resource.size() < 200;
+      }
+
+      match /progress/{lessonId} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow write: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/users/$(uid));
+      }
+    }
+
+    // Builds students send in for review. Only Harvey can score them.
+    match /submissions/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && request.resource.data.status == 'waiting' && request.resource.data.score == null;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Call and 1-to-1 requests.
+    match /requests/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && request.resource.data.status == 'new';
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Lets the admin page read everyone's progress in one go.
+    match /{path=**}/progress/{lessonId} {
+      allow read: if isAdmin();
+    }
+  }
+}

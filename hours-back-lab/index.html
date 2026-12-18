@@ -101,6 +101,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--soft);font-weight:600}
 .scroll{overflow-x:auto}
+.labgo{display:block;text-align:center;text-decoration:none;margin:0 0 22px;padding:16px;border-radius:16px}
 </style>
 </head>
 <body>
@@ -139,6 +140,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
       <div><h1 id="hello">Welcome back</h1><p>Pick up where you left off. Each lesson takes 5–15 minutes.</p></div>
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg><b id="pct">0%</b></div>
     </div>
+    <a class="go labgo" href="./app.html">Open the Lab: training, Build Studio and your builds →</a>
     <div id="mods"></div>
   </section>
 
@@ -148,6 +150,10 @@ th{font-size:13px;color:var(--soft);font-weight:600}
     <h1 style="font-size:36px;margin-bottom:6px">Students</h1>
     <p class="tag" style="margin-bottom:18px" id="adminSum"></p>
     <div class="card scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Lessons done</th><th>Quiz score</th><th>Last active</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+    <h2 style="margin:30px 0 10px">Builds to review</h2>
+    <div class="card scroll"><table><thead><tr><th>Student</th><th>Build</th><th>For</th><th>Progress</th><th>Score /10</th><th>Feedback</th><th></th></tr></thead><tbody id="subRows"></tbody></table></div>
+    <h2 style="margin:30px 0 10px">Call requests</h2>
+    <div class="card scroll"><table><thead><tr><th>Student</th><th>Type</th><th>With</th><th>Slot</th><th>Details</th><th>Status</th></tr></thead><tbody id="reqRows"></tbody></table></div>
   </section>
 
   <div class="foot" id="foot" hidden><div class="in"><button id="backBtn">← All lessons</button><span class="tag" id="qCount"></span><button class="go" id="doneBtn">Mark complete ✓</button></div></div>
@@ -156,7 +162,7 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, getDocs, collection, collectionGroup, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, updateDoc, collection, collectionGroup, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
 import { MODULES, LESSONS } from "./lessons.js";
 
@@ -267,6 +273,22 @@ $('adminBtn').onclick = async () => {
     $('adminRows').innerHTML = rows.map(r => `<tr><td>${esc(r.u.name)}</td><td>${esc(r.u.email)}</td><td>${fmt(r.joined)}</td><td>${r.done}/${LESSONS.length}</td><td>${r.score}</td><td>${fmt(r.last)}</td></tr>`).join('') || '<tr><td colspan="6">No students yet.</td></tr>';
   } catch(e) { $('adminRows').innerHTML = '<tr><td colspan="6">Couldn\'t load students. Your email may need verifying first (check your inbox).</td></tr>'; }
 };
+async function loadReview(){
+  try {
+    const ss = await getDocs(collection(db,'submissions')); const subs=[]; ss.forEach(d=>subs.push({id:d.id,...d.data()}));
+    subs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $('subRows').innerHTML = subs.map(b=>`<tr><td>${esc(b.student)}<br><span class="tag">${esc(b.email)}</span></td><td><strong>${esc(b.name)}</strong><br><span class="tag">${esc(b.product)} · ${esc(b.price)}</span></td><td>${esc(b.type)}${b.biz?'<br><span class="tag">'+esc(b.biz)+'</span>':''}</td><td>${esc(b.steps)}</td>
+      <td><input data-s="${b.id}" type="number" min="0" max="10" step="0.1" value="${b.score??''}" style="width:70px"></td><td><textarea data-f="${b.id}" rows="2" style="width:220px">${esc(b.feedback||'')}</textarea></td><td><button class="go" data-save="${b.id}">Save</button></td></tr>`).join('') || '<tr><td colspan="7">No builds sent in yet.</td></tr>';
+    $('subRows').querySelectorAll('[data-save]').forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.save,sc=$('subRows').querySelector(`[data-s="${id}"]`).value,fb=$('subRows').querySelector(`[data-f="${id}"]`).value;btn.disabled=true;
+      try{await updateDoc(doc(db,'submissions',id),{score:sc===''?null:Number(sc),feedback:fb,status:sc===''?'waiting':(Number(sc)>=8?'Ready for Maystone':Number(sc)>=6?'Rated':'Improve it')});btn.textContent='Saved ✓'}catch(e){btn.textContent='Failed'}btn.disabled=false});
+    const rs = await getDocs(collection(db,'requests')); const reqs=[]; rs.forEach(d=>reqs.push({id:d.id,...d.data()}));
+    reqs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $('reqRows').innerHTML = reqs.map(r=>`<tr><td>${esc(r.student)}<br><span class="tag">${esc(r.email)}</span></td><td>${r.type==='one-to-one'?'1-to-1 (paid)':'Maystone call'}</td><td>${esc(r.with)}</td><td>${esc(r.slot)}</td><td>${esc(r.details)}</td>
+      <td><select data-r="${r.id}">${['new','confirmed','done','cancelled'].map(o=>`<option ${o===r.status?'selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">No requests yet.</td></tr>';
+    $('reqRows').querySelectorAll('[data-r]').forEach(sel=>sel.onchange=()=>updateDoc(doc(db,'requests',sel.dataset.r),{status:sel.value}).catch(()=>alert('Couldn\'t save')));
+  } catch(e) { $('subRows').innerHTML = '<tr><td colspan="7">Couldn\'t load. The new database rules may not be published yet.</td></tr>'; }
+}
+$('adminBtn').addEventListener('click', loadReview);
 </script>
 </body>
 </html>

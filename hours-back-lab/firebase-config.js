@@ -9,3 +9,6 @@ export const firebaseConfig = {
   appId: "1:156345358713:web:58c2442e030b544f0c37a8"
 };
 export const ADMIN_EMAIL = "harvey@maystone.uk";
+
+// Link to the AI coach server (see coach/README.md). Leave empty until it's deployed.
+export const COACH_URL = "";

@@ -1,0 +1,17 @@
+name = "hours-back-coach"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://hgmbn43-stack.github.io"
+DAILY_LIMIT = "40"
+MODEL = "claude-haiku-5-5"
+
+# Create with: npx wrangler kv namespace create COACH_KV
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "COACH_KV"
+id = "PASTE_KV_ID_HERE"
+
+# The Claude API key is a secret, never put it in this file:
+#   npx wrangler secret put ANTHROPIC_API_KEY
