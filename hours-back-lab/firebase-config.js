@@ -11,4 +11,4 @@ export const firebaseConfig = {
 export const ADMIN_EMAIL = "harvey@maystone.uk";
 
 // Link to the AI coach server (see coach/README.md). Leave empty until it's deployed.
-export const COACH_URL = "";
+export const COACH_URL = "https://hours-back-coach.harvey-832.workers.dev";

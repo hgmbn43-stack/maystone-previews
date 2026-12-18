@@ -61,7 +61,7 @@ export async function verifyFirebaseToken(token, now = Date.now() / 1000) {
 }
 
 function cors(env, origin) {
-  const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim());
+  const allowed = (env.ALLOWED_ORIGINS || 'https://hgmbn43-stack.github.io').split(',').map(s => s.trim());
   return {
     'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0] || '',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',

@@ -11,7 +11,7 @@ MODEL = "claude-haiku-5-5"
 # then paste the id it prints below.
 [[kv_namespaces]]
 binding = "COACH_KV"
-id = "PASTE_KV_ID_HERE"
+id = "05710046be6f432cb92dec5b35f5b4f0"
 
 # The Claude API key is a secret, never put it in this file:
 #   npx wrangler secret put ANTHROPIC_API_KEY
