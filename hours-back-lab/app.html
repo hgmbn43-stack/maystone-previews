@@ -541,7 +541,7 @@ main>section{max-width:1180px;margin:0 auto}
     <button data-v="own">My Business</button>
   </nav>
   <div class="me"><span id="meName">You</span><div class="av" id="meAv">·</div></div>
-  <div class="melinks"><a href="./">Lessons</a><button type="button" onclick="window.hbLogout&&hbLogout()">Log out</button></div>
+  <div class="melinks"><a href="./">Lessons</a><a href="./legal.html" target="_blank">Terms</a><button type="button" onclick="window.hbLogout&&hbLogout()">Log out</button></div>
 </div></header>
 
 <main>
@@ -1555,7 +1555,7 @@ function ask(box,q){if(!q.trim())return;meSay(box,q);
  const h=HIST[box]||(HIST[box]=[]);h.push({role:'user',content:q});
  const m=document.createElement('div');m.className='cm bot typing';m.textContent='…';$(box).appendChild(m);$(box).scrollTop=1e6;
  hbLive.coach(h,coachCtx()).then(r=>{m.classList.remove('typing');m.textContent=r;h.push({role:'assistant',content:r});$(box).scrollTop=1e6;if(h.length>30)h.splice(0,h.length-30);hbLive.saveChats(HIST);hbLive.logQ(q)})
- .catch(e=>{m.classList.remove('typing');m.textContent=e.message||'The coach is having a moment. Try again.';h.pop()})}
+ .catch(e=>{m.classList.remove('typing');h.pop();if(e.status===429||e.status===401){m.textContent=e.message}else{m.textContent=answer(q)}})}
 function setSugg(c,target='csugg',box='cmsgs'){const el=$(target);if(!el)return;el.innerHTML=(SUGG[c]||SUGG.home).map(s=>`<button type="button">${s}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(box,b.textContent))}
 {const back=loadS();sRender();ctx();if(back){const P=PRODS.find(p=>p.id===prod);botSay('cmsgs',`Welcome back. You're on "${pkgName||P.n}", ${stepDone.size} of ${P.steps.length} steps done. Carry on where you left off.`)}else botSay('cmsgs','Alright, I\'m your build coach. You\'re building one thing you can sell to loads of businesses. Start by picking what to build. Not sure? Just ask.');}
 $('cform').onsubmit=e=>{e.preventDefault();ask('cmsgs',$('cq').value);$('cq').value=''};
@@ -1663,7 +1663,7 @@ onAuthStateChanged(auth,async u=>{
    if(!COACH_URL)throw new Error('The AI coach is being switched on. For now, use the example answers or bring it to the weekly call.');
    const t=await u.getIdToken();
    const r=await fetch(COACH_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({messages:history,context})});
-   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'The coach is having a moment. Try again.');return j.reply}
+   const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'The coach is having a moment. Try again.');e.status=r.status;throw e}return j.reply}
  };
  if(!COACH_URL){window.hbLive.coachOff=true;const n=document.getElementById('cnoteLive');if(n)n.textContent='The AI coach is being switched on. For now these are example answers.'}
  // load saved Studio progress
