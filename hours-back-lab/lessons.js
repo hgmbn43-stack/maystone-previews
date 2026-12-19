@@ -3,11 +3,11 @@
 export const MODULES = [
   { n: 1, title: 'Start Here', open: true },
   { n: 2, title: 'Find the Problem', open: true },
-  { n: 3, title: 'Build the Fix', open: false },
-  { n: 4, title: 'Make It Bulletproof', open: false },
-  { n: 5, title: 'Price It', open: false },
-  { n: 6, title: 'Find and Close Clients', open: false },
-  { n: 7, title: 'Deliver and Keep Clients', open: false }
+  { n: 3, title: 'Build the Fix', open: true },
+  { n: 4, title: 'Make It Bulletproof', open: true },
+  { n: 5, title: 'Price It', open: true },
+  { n: 6, title: 'Find and Close Clients', open: true },
+  { n: 7, title: 'Deliver and Keep Clients', open: true }
 ];
 
 export const LESSONS = [
@@ -148,5 +148,305 @@ export const LESSONS = [
         { q: 'What do you do with your number 1 leak?', opts: ['Pitch it straight away', 'Build the fix in Module 3', 'Forget it'], ans: 1, why: 'Your audit becomes your first build.' }
       ] }
     ]
+  },
+  // ---------- MODULE 3: BUILD THE FIX ----------
+  {
+    id: 'm3-toolkit', module: 3, title: 'Your build toolkit', minutes: 7,
+    blocks: [
+      { type: 'text', title: 'You don\'t need to code', body: "Most fixes for small businesses are built from tools they already use, joined together. A form, a Sheet, a message, a calendar. Your job is to join them up so the boring bit happens on its own. Claude writes anything fiddly for you." },
+      { type: 'cards', items: [
+        ['Google Sheets', 'The brain. Every lead, job, quote or booking lives in one row.'],
+        ['Google Forms or Tally', 'The front door. Customers or staff fill it in once.'],
+        ['Zapier or Make', 'The glue. "When this happens, do that." No code.'],
+        ['WhatsApp Business / SMS', 'Where local customers actually read messages.'],
+        ['Cal.com', 'Bookings and reminders.'],
+        ['Stripe', 'Payment links and invoices.'],
+        ['Claude', 'Writes messages, formulas, scripts, and reads documents.']
+      ] },
+      { type: 'points', title: 'The rule for picking tools', items: ['Use what the business already pays for first', 'Free or cheap before fancy', 'One tool per job, not five', 'If the owner can\'t understand it, it\'s too complicated'] },
+      { type: 'tip', body: 'Set up a free Zapier and Make account now, under your own email. You\'ll build in your own accounts first, then move it into theirs.' },
+      { type: 'quiz', questions: [
+        { q: 'Where should every lead or job live?', opts: ['In someone\'s head', 'In one row of a Sheet or CRM', 'In WhatsApp chats'], ans: 1, why: 'One place for everything is what makes the rest automatable.' },
+        { q: 'Which tool picks first?', opts: ['The newest AI tool', 'What the business already uses', 'The most expensive one'], ans: 1, why: 'Less to learn, less to pay, easier yes.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm3-trigger', module: 3, title: 'Trigger, steps, result', minutes: 8,
+    blocks: [
+      { type: 'text', title: 'Every automation is the same shape', body: "Something happens (the trigger). A few things get done (the steps). Something useful comes out (the result). If you can say it in one sentence, you can build it." },
+      { type: 'points', title: 'Examples', items: [
+        'A call is missed → wait 1 minute → text them a booking link → missed call becomes a booking',
+        'A quote is sent → wait 2 days → no reply? text a friendly nudge → more quotes accepted',
+        'A job is marked done → send invoice → chase on day 7, 14, 21 → paid without chasing',
+        'A form is filled → add a row to the Sheet → message the owner → nothing gets lost'
+      ] },
+      { type: 'text', title: 'Write it before you build it', body: "Before you open any tool, write your automation as one line: When [trigger], [steps], so that [result]. If you can't write the line, you don't understand the problem yet. Go back to your audit." },
+      { type: 'tip', body: 'Paste your one line into the Build Studio coach and ask it to break it into steps for Zapier or Make.' },
+      { type: 'quiz', questions: [
+        { q: 'What are the three parts of every automation?', opts: ['Idea, code, launch', 'Trigger, steps, result', 'Problem, price, pitch'], ans: 1, why: 'Trigger starts it, steps do the work, result is what the owner cares about.' },
+        { q: 'You can\'t write your automation as one line. What now?', opts: ['Start building anyway', 'Go back to the audit and get clearer', 'Buy a course'], ans: 1, why: 'Unclear problem, messy build. Get the line right first.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm3-first-build', module: 3, title: 'Your first build: missed-call text back', minutes: 15,
+    blocks: [
+      { type: 'video', label: 'Build it with me: missed-call text back', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'Why this one first', body: "Every trade misses calls on the job, and most of those people ring the next business. A text back within a minute wins loads of them back. It's simple, it's quick to build, and the owner sees it working the same day." },
+      { type: 'points', title: 'The build', items: [
+        'Trigger: a missed call on the business number (most VoIP apps and Twilio can send this to Zapier)',
+        'Step 1: wait 1 minute in case they ring back',
+        'Step 2: send a text: "sorry I missed you, I\'m on a job. what do you need? or book here: [link]"',
+        'Step 3: add the number and time to the Sheet',
+        'Step 4: message the owner so they know who rang',
+        'Result: no lost calls, and the owner can see every one'
+      ] },
+      { type: 'tip', body: 'Test it by ringing the number yourself and not answering. If the text doesn\'t arrive in 2 minutes, check the trigger first.' },
+      { type: 'quiz', questions: [
+        { q: 'Why wait 1 minute before texting?', opts: ['To save money', 'In case they ring straight back', 'No reason'], ans: 1, why: 'Stops a text landing while you\'re already on the phone to them.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm3-claude', module: 3, title: 'Getting Claude to build for you', minutes: 9,
+    blocks: [
+      { type: 'text', title: 'Claude is your developer', body: "You don't need to know code. You need to know how to explain what you want. The better you explain it, the better it builds." },
+      { type: 'points', title: 'A good build prompt has', items: [
+        'Who it\'s for: "a plumber with 2 vans"',
+        'The one line: "when a quote is sent, follow up on day 2, 7 and 14 until they reply"',
+        'The tools: "Google Sheets and Zapier, nothing paid"',
+        'What you\'ve got already: "the quotes are in this Sheet, columns are..."',
+        'What you want back: "click-by-click steps and the exact text for each message"'
+      ] },
+      { type: 'text', title: 'When it doesn\'t work', body: "Copy the exact error or tell it exactly what happened. \"It doesn't work\" gets you nowhere. \"The text sends but the name shows as {{name}}\" gets you a fix in one go." },
+      { type: 'tip', body: 'Every step in the Build Studio writes this prompt for you, with your business already in it. Use it.' },
+      { type: 'quiz', questions: [
+        { q: 'Which gets the best result from Claude?', opts: ['"Make me an automation"', 'Who it\'s for, the one line, the tools and what you want back', '"Do it like last time"'], ans: 1, why: 'Specific in, specific out.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm3-homework', module: 3, title: 'Homework: build your number 1 leak', minutes: 5,
+    blocks: [
+      { type: 'text', title: 'Build it for real', body: "Take the number 1 leak from your Module 2 audit and build the fix. Not perfect, just working. Build it in your own accounts with fake data first." },
+      { type: 'points', title: 'Hand in', items: ['Your one line: When..., ..., so that...', 'A screenshot of it working with test data', 'What broke and how you fixed it', 'How many hours a week you think it saves'] },
+      { type: 'tip', body: 'Submit it from the Build Studio. Me or Kameron will score it and tell you what to fix.' },
+      { type: 'quiz', questions: [
+        { q: 'Where should you build it first?', opts: ['Straight into the client\'s accounts', 'In your own accounts with fake data', 'Nowhere, just describe it'], ans: 1, why: 'Break things on your own stuff, not theirs.' }
+      ] }
+    ]
+  },
+
+  // ---------- MODULE 4: MAKE IT BULLETPROOF ----------
+  {
+    id: 'm4-break', module: 4, title: 'Try to break it', minutes: 8,
+    blocks: [
+      { type: 'text', title: 'Working once isn\'t working', body: "An automation that works on your test is not done. Real customers type weird things, leave boxes empty, reply at 2am and spell their name three ways. Your job is to break it before they do." },
+      { type: 'points', title: 'Test these every time', items: ['Empty fields: what if they skip the phone number?', 'Weird input: emojis, really long names, an email in the phone box', 'Doubles: the same person twice', 'Timing: a reply at midnight, a booking on a bank holiday', 'Volume: 50 at once instead of 1', 'The owner changes something: a price, a column name'] },
+      { type: 'tip', body: 'Run 5 normal tests and 3 weird ones before you show anyone. Write down what happened each time.' },
+      { type: 'quiz', questions: [
+        { q: 'When is an automation done?', opts: ['When it works once', 'When it survives normal and weird tests', 'When the client pays'], ans: 1, why: 'Real customers are messy. Test for messy.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm4-person', module: 4, title: 'Keep a person in charge', minutes: 7,
+    blocks: [
+      { type: 'text', title: 'Automate the grind, not the judgement', body: "The best systems do 80% of the boring stuff and flag the odd 20% to a person. Anything risky, unusual or important gets checked by a human before it goes out." },
+      { type: 'points', title: 'Always keep a person on', items: ['Money: refunds, big invoices, anything unusual', 'Angry or upset customers', 'Hiring decisions', 'Anything legal or medical', 'Anything the system isn\'t sure about'] },
+      { type: 'text', title: 'Build in the hand-off', body: 'Every automation needs a "this needs a person" route. A message to the owner with the full details, so they can sort it in one tap.' },
+      { type: 'quiz', questions: [
+        { q: 'A customer replies to your auto text really angry. What should happen?', opts: ['The AI argues back', 'It flags the owner straight away', 'Ignore it'], ans: 1, why: 'Upset customers always go to a person.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm4-data', module: 4, title: 'Logins, data and doing it properly', minutes: 8,
+    blocks: [
+      { type: 'text', title: 'You\'re touching their customers', body: "When you build for a business, you're handling their customers' names, numbers and sometimes money. Do it properly and you look professional. Get it wrong and you lose the client." },
+      { type: 'points', title: 'The rules', items: ['Never ask for their passwords. Get them to add you as a user, or connect with their own login', 'Only message people who are allowed to be contacted (past customers, enquiries), never bought lists', 'Always give people a way to stop messages', 'Keep customer data in their accounts, not yours', 'Write down what you built and where it lives'] },
+      { type: 'tip', body: 'UK businesses follow UK GDPR. You don\'t need to be a lawyer, but if a client asks "is this allowed?", check before you build.' },
+      { type: 'quiz', questions: [
+        { q: 'The owner sends you their Gmail password. What do you do?', opts: ['Use it', 'Ask them to add you as a user or log in themselves', 'Save it in a note'], ans: 1, why: 'Never handle passwords. Their login, their control.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm4-monitor', module: 4, title: 'Know when it breaks', minutes: 6,
+    blocks: [
+      { type: 'text', title: 'Everything breaks eventually', body: "A tool updates, a login expires, someone renames a column. The difference between amateurs and pros is who finds out first. It should be you, not the owner." },
+      { type: 'points', title: 'Set up', items: ['Error alerts from Zapier or Make to your email', 'A weekly check: did it run as many times as expected?', 'A simple log in the Sheet: every run gets a row', 'A monthly 10-minute check-in with the owner'] },
+      { type: 'quiz', questions: [
+        { q: 'Who should find out first when it breaks?', opts: ['The owner', 'Their customer', 'You'], ans: 2, why: 'Fix it before they notice and they trust you forever.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm4-homework', module: 4, title: 'Homework: bulletproof your build', minutes: 5,
+    blocks: [
+      { type: 'points', title: 'Hand in', items: ['Your 8 tests (5 normal, 3 weird) and what happened', 'What you changed after testing', 'Where the "needs a person" route goes', 'How you\'ll know if it breaks'] },
+      { type: 'tip', body: 'Send it in again from the Build Studio. A build that\'s been properly tested scores a lot higher.' },
+      { type: 'quiz', questions: [
+        { q: 'How many weird tests should you run at least?', opts: ['0', '3', '100'], ans: 1, why: '5 normal, 3 weird is the minimum before anyone sees it.' }
+      ] }
+    ]
+  },
+
+  // ---------- MODULE 5: PRICE IT ----------
+  {
+    id: 'm5-value', module: 5, title: 'Price on value, not time', minutes: 8,
+    blocks: [
+      { type: 'text', title: 'Don\'t charge for your hours', body: "If you charge by the hour, the better you get the less you earn. Price on what it's worth to them: the hours it saves and the money it brings in." },
+      { type: 'text', title: 'The maths', body: 'Hours saved a week × what an hour costs them × 4.33 = what the problem costs them a month. 6 hours × £20 × 4.33 = about £520 a month.' },
+      { type: 'bars', title: 'Where your price should sit (% of the monthly cost)', items: [['Too cheap', 8], ['Cheap', 15], ['Perfect spot', 30], ['Getting pricey', 50], ['Too expensive', 70]] },
+      { type: 'tip', body: 'The Plan stage in the Build Studio does this maths for you and shows where your price sits.' },
+      { type: 'quiz', questions: [
+        { q: 'A leak costs a business £600 a month. Roughly where\'s the perfect spot for your monthly fee?', opts: ['£30', '£150 to £240', '£600'], ans: 1, why: 'About 25 to 40% of the cost. An easy yes for them, worth it for you.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm5-setup-monthly', module: 5, title: 'Setup fee plus monthly', minutes: 7,
+    blocks: [
+      { type: 'text', title: 'Two prices, two jobs', body: "The setup fee pays for building it. The monthly fee pays for keeping it running, fixing it and improving it. The monthly fee is what turns this into a real business." },
+      { type: 'cards', items: [['Quick win', 'Setup £100–£500, then £50–£300 a month'], ['Big system', 'Setup £1,000–£4,000, then a monthly fee'], ['Mega system', 'Setup £5,000+, done in phases, plus monthly support']] },
+      { type: 'text', title: 'Rough guides, not rules', body: 'These are starting points. Your real price comes from the maths in the last lesson and what the business can afford.' },
+      { type: 'quiz', questions: [
+        { q: 'What does the monthly fee pay for?', opts: ['Nothing, it\'s a bonus', 'Keeping it running, fixing and improving it', 'Your time to build it'], ans: 1, why: 'Ongoing value, ongoing fee.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm5-first-client', module: 5, title: 'Your first client price', minutes: 6,
+    blocks: [
+      { type: 'text', title: 'Do the first one cheap, on purpose', body: "Your first one or two clients are for proof, not profit. Do it cheap or free in exchange for a proper case study: real numbers, a review, and permission to show it." },
+      { type: 'points', title: 'What to agree upfront', items: ['A lower price for being first, and why', 'You\'ll measure the hours before and after', 'They\'ll give you a review if it works', 'The price goes to normal after the trial'] },
+      { type: 'tip', body: 'Never say "it\'s free because I\'m new". Say "you\'re one of my first, so you\'re getting it at cost for a case study."' },
+      { type: 'quiz', questions: [
+        { q: 'What do you want most from your first client?', opts: ['Maximum money', 'A real case study with numbers', 'Nothing'], ans: 1, why: 'Proof sells the next ten.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm5-homework', module: 5, title: 'Homework: price your build', minutes: 5,
+    blocks: [
+      { type: 'points', title: 'Hand in', items: ['The maths: hours × rate × 4.33', 'Your setup fee and monthly fee', 'Where it sits on the price scale', 'Your first-client offer'] },
+      { type: 'tip', body: 'Put the numbers into Plan in the Build Studio. It writes your pitch too.' },
+      { type: 'quiz', questions: [
+        { q: 'What number do you multiply by to go from weekly to monthly?', opts: ['4', '4.33', '52'], ans: 1, why: 'There are about 4.33 weeks in a month.' }
+      ] }
+    ]
+  },
+
+  // ---------- MODULE 6: FIND AND CLOSE CLIENTS ----------
+  {
+    id: 'm6-who', module: 6, title: 'Pick who you sell to', minutes: 7,
+    blocks: [
+      { type: 'text', title: 'One type of business', body: "Pick one type of business and one problem. \"Missed calls for plumbers\" is easy to sell. \"AI for anyone\" isn't. Once you've done it for three plumbers, the fourth is easy." },
+      { type: 'points', title: 'A good first niche', items: ['Lots of them near you', 'Busy owners who do their own admin', 'They already lose money to the problem', 'You can reach them: you know someone, or they\'re on Instagram'] },
+      { type: 'quiz', questions: [
+        { q: 'Which is easiest to sell?', opts: ['"AI automations for any business"', '"Quote chasing for electricians"', '"I do tech stuff"'], ans: 1, why: 'Specific problem, specific people.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm6-find', module: 6, title: 'Finding them', minutes: 8,
+    blocks: [
+      { type: 'points', title: 'Where to look', items: ['People you know: family, mates\' parents, your barber', 'Google Maps: search the trade + your town', 'Instagram: local businesses posting their work', 'Facebook groups for local trades', 'Walk in: shops, salons, cafés'] },
+      { type: 'text', title: 'Do your homework first', body: "Before you message anyone, check their website, reviews and socials. Look for the leak from outside: slow replies, no booking link, reviews saying \"couldn't get hold of them\". That's your opener." },
+      { type: 'tip', body: 'Use Find It in the Wild in the Lab to practise spotting problems from the outside.' },
+      { type: 'quiz', questions: [
+        { q: 'What do you do before messaging a business?', opts: ['Nothing, just send it', 'Check their site, reviews and socials for the leak', 'Ask for their password'], ans: 1, why: 'A message about their actual problem gets replies.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm6-message', module: 6, title: 'The first message', minutes: 8,
+    blocks: [
+      { type: 'text', title: 'Short, about them, one question', body: "Nobody reads long messages from strangers. Say what you noticed, what you do, and ask one easy question." },
+      { type: 'cards', items: [
+        ['Instagram DM', '"yo, saw a couple of your reviews mention not getting hold of you. i build a thing that texts people back when you miss a call. worth a quick chat?"'],
+        ['Walk-in', '"how do you handle calls when you\'re mid-job? i help trades stop losing those."'],
+        ['Follow-up (3 days)', '"no worries if not, just didn\'t want it to get buried"']
+      ] },
+      { type: 'points', title: 'Never', items: ['Long intros about yourself', 'Promising results you can\'t prove', '"Hope this finds you well"', 'Messaging the same person every day'] },
+      { type: 'quiz', questions: [
+        { q: 'What should your first message do?', opts: ['Explain your whole service', 'Mention their problem and ask one question', 'List your prices'], ans: 1, why: 'Get a reply first. The details come on the call.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm6-call', module: 6, title: 'The call: audit, show, ask', minutes: 10,
+    blocks: [
+      { type: 'points', title: 'The call in 4 parts', items: ['Ask, don\'t pitch: use the Time Map questions from Module 2', 'Play it back: "so you\'re losing about 6 hours a week on quotes"', 'Show it: a 2-minute demo of the fix working', 'Ask: "want me to set it up for you? I can start next week"'] },
+      { type: 'text', title: 'Objections', body: "\"Too expensive\": go back to the maths, it costs them more not to. \"I'll think about it\": ask what they need to know. \"We're fine as we are\": no worries, leave the door open." },
+      { type: 'tip', body: 'Hate selling? Maystone can do it for you. Go to Sell & Scale and book a call with me or Kameron.' },
+      { type: 'quiz', questions: [
+        { q: 'What\'s the first part of the call?', opts: ['Your pitch', 'Asking about their week', 'Your price'], ans: 1, why: 'They tell you the problem, then you show the fix.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm6-homework', module: 6, title: 'Homework: 20 messages', minutes: 5,
+    blocks: [
+      { type: 'points', title: 'Do this week', items: ['Pick your niche and write it down', 'Find 20 businesses in it', 'Spot one leak for each from the outside', 'Send 20 short messages', 'Track replies in a Sheet'] },
+      { type: 'tip', body: 'Bring your replies (and no-replies) to the weekly call. We\'ll go through what worked.' },
+      { type: 'quiz', questions: [
+        { q: 'Where do you track your messages?', opts: ['In your head', 'In a Sheet', 'Nowhere'], ans: 1, why: 'Practise what you preach.' }
+      ] }
+    ]
+  },
+
+  // ---------- MODULE 7: DELIVER AND KEEP CLIENTS ----------
+  {
+    id: 'm7-onboard', module: 7, title: 'Starting a new client', minutes: 7,
+    blocks: [
+      { type: 'points', title: 'Before you build', items: ['Agree the one line, the price and the start date in writing', 'Take the setup fee first', 'Get access properly: they add you as a user, no passwords', 'Measure the "before": hours a week, missed calls, unpaid invoices'] },
+      { type: 'tip', body: 'The "before" numbers are what make your case study. Don\'t skip them.' },
+      { type: 'quiz', questions: [
+        { q: 'When do you take the setup fee?', opts: ['After it\'s built', 'Before you start', 'Never'], ans: 1, why: 'Paid first means committed on both sides.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm7-handover', module: 7, title: 'Handing it over', minutes: 7,
+    blocks: [
+      { type: 'points', title: 'A proper handover', items: ['Show the owner it working, live', 'A short video they can rewatch', 'One page: what it does, where it lives, what to do if it breaks', 'Who to message for help, and how fast you reply', 'A check-in booked for a week later'] },
+      { type: 'quiz', questions: [
+        { q: 'What should the owner have after handover?', opts: ['Nothing', 'A video and a one-page guide', 'Your passwords'], ans: 1, why: 'They should never feel stuck.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm7-results', module: 7, title: 'Show them the results', minutes: 6,
+    blocks: [
+      { type: 'text', title: 'Prove it every month', body: "Owners forget what life was like before. Send a short monthly update: what it did, hours saved, money brought in. That's what keeps them paying." },
+      { type: 'cards', items: [['Monthly update', '"this month it sent 43 reminders, 9 missed calls became bookings, and saved about 20 hours"'], ['Ask for a review', 'When the numbers are good, ask for a Google review or a quote you can use']] },
+      { type: 'quiz', questions: [
+        { q: 'Why send a monthly update?', opts: ['To annoy them', 'So they see the value and keep paying', 'It\'s required by law'], ans: 1, why: 'Out of sight is out of mind.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm7-grow', module: 7, title: 'Grow the account', minutes: 7,
+    blocks: [
+      { type: 'text', title: 'Your best next client is your current one', body: "Once one fix is working, they trust you. Go back to their audit. Leak number 2 is your next build. Quick wins lead to big systems." },
+      { type: 'points', title: 'Ways to grow', items: ['Fix the next leak from their audit', 'Join two fixes into one bigger system', 'Ask who else they know with the same problem', 'Sell the same build to more businesses like them'] },
+      { type: 'quiz', questions: [
+        { q: 'Where does your next build for a happy client come from?', opts: ['Guessing', 'Leak number 2 on their audit', 'A new niche'], ans: 1, why: 'You already know their problems.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm7-homework', module: 7, title: 'Homework: your client plan', minutes: 5,
+    blocks: [
+      { type: 'points', title: 'Hand in', items: ['Your onboarding checklist', 'Your handover page template', 'Your monthly update template', 'The next build you\'d offer your first client'] },
+      { type: 'text', title: 'That\'s the full loop', body: 'Find the problem, build the fix, make it bulletproof, price it, sell it, deliver it, grow it. Then do it again. Keep coming to the weekly calls and keep sending in builds.' },
+      { type: 'quiz', questions: [
+        { q: 'What\'s the loop?', opts: ['Learn, forget, repeat', 'Find, build, bulletproof, price, sell, deliver, grow', 'Buy tools, hope'], ans: 1, why: 'That\'s Hours Back.' }
+      ] }
+    ]
   }
+
 ];
