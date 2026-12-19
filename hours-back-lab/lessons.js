@@ -7,7 +7,8 @@ export const MODULES = [
   { n: 4, title: 'Make It Bulletproof', open: true },
   { n: 5, title: 'Price It', open: true },
   { n: 6, title: 'Find and Close Clients', open: true },
-  { n: 7, title: 'Deliver and Keep Clients', open: true }
+  { n: 7, title: 'Deliver and Keep Clients', open: true },
+  { n: 8, title: 'Quick-Win Build Guides', open: true }
 ];
 
 export const LESSONS = [
@@ -445,6 +446,122 @@ export const LESSONS = [
       { type: 'text', title: 'That\'s the full loop', body: 'Find the problem, build the fix, make it bulletproof, price it, sell it, deliver it, grow it. Then do it again. Keep coming to the weekly calls and keep sending in builds.' },
       { type: 'quiz', questions: [
         { q: 'What\'s the loop?', opts: ['Learn, forget, repeat', 'Find, build, bulletproof, price, sell, deliver, grow', 'Buy tools, hope'], ans: 1, why: 'That\'s Hours Back.' }
+      ] }
+    ]
+  },
+  // ---------- MODULE 8: QUICK-WIN BUILD GUIDES ----------
+  {
+    id: 'm8-missed', module: 8, title: 'Build guide: missed-call text back', minutes: 20,
+    blocks: [
+      { type: 'video', label: 'Build it with me: missed-call text back', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'What it does', body: 'When the business misses a call, the caller gets a text within a minute with a way to book or reply. The owner gets a message saying who rang. No more lost jobs because someone was up a ladder.' },
+      { type: 'cards', items: [['Sell it to', 'Plumbers, electricians, roofers, locksmiths, mobile mechanics'], ['Tools', 'A business number that can send missed-call alerts (Twilio, or most VoIP apps), Zapier or Make, Google Sheets'], ['Running cost', 'A few pounds a month for the number and texts'], ['Build time', '1 to 3 hours']] },
+      { type: 'points', title: 'Step by step', items: [
+        'Get a number: either use their VoIP app if it can send a webhook on missed calls, or set up a Twilio number that forwards to their mobile',
+        'In Zapier or Make, create a new scenario with a webhook as the trigger. Copy the webhook link into the phone app\'s "missed call" setting',
+        'Ring the number and don\'t answer, so the webhook receives a test call. Check you can see the caller\'s number',
+        'Add a delay of 1 minute',
+        'Add a "send SMS" step (Twilio) to the caller\'s number. Text: "hi, sorry I missed your call, I\'m on a job. reply here with what you need, or book a time: [booking link]. [Name], [Business]"',
+        'Add a Google Sheets step: new row with the number, date and time',
+        'Add a message to the owner (SMS, WhatsApp or email): "missed call from [number] at [time], they\'ve been texted"',
+        'Turn it on'
+      ] },
+      { type: 'points', title: 'Test it', items: ['Ring and don\'t answer: text arrives within 2 minutes?', 'Ring from a withheld number: does it fail safely?', 'Ring twice in a row: do they get two texts? (add a filter: skip if the same number was texted in the last hour)', 'Owner gets the alert?'] },
+      { type: 'cards', items: [['Price', 'Setup £100–£250, then £50–£150 a month'], ['Upsell', 'Add the online booking build, or an AI receptionist later']] },
+      { type: 'quiz', questions: [
+        { q: 'Someone rings twice in 5 minutes. What should happen?', opts: ['They get two texts', 'They get one text', 'Nothing'], ans: 1, why: 'Add a filter so the same number isn\'t texted twice within an hour.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm8-quotes', module: 8, title: 'Build guide: quote chaser', minutes: 20,
+    blocks: [
+      { type: 'video', label: 'Build it with me: quote chaser', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'What it does', body: 'Every quote that hasn\'t been accepted gets friendly follow-ups on day 2, 7 and 14. It stops as soon as the customer replies or the quote is marked won or lost. The owner sees every open quote in one place.' },
+      { type: 'cards', items: [['Sell it to', 'Any trade that sends quotes: builders, electricians, landscapers, roofers'], ['Tools', 'Google Sheets, Zapier or Make, Gmail or SMS'], ['Running cost', 'Free to a few pounds a month'], ['Build time', '2 to 4 hours']] },
+      { type: 'points', title: 'Step by step', items: [
+        'Make a Sheet called Quotes with columns: Customer, Phone, Email, Job, Value, Date sent, Status (Open / Won / Lost), Last chased, Times chased',
+        'Get quotes into it: either the owner adds a row when they send one, or connect their quoting tool if it has a Zapier trigger',
+        'In Zapier or Make, set a schedule to run every morning at 9am',
+        'Find rows where Status is Open',
+        'For each one, work out days since sent. If it\'s day 2, 7 or 14 and it hasn\'t been chased today, send the matching message',
+        'Day 2: "hi [name], just checking you got the quote for [job]. any questions, just reply here"',
+        'Day 7: "hi [name], any thoughts on the quote for [job]? happy to talk it through or adjust anything"',
+        'Day 14: "hi [name], last one from me on [job]. if now\'s not the right time, no worries at all"',
+        'Update Last chased and Times chased in the Sheet',
+        'Flag quotes over a set value (say £2,000) to the owner for a personal call instead of a text'
+      ] },
+      { type: 'points', title: 'Test it', items: ['Add 3 fake quotes dated 2, 7 and 14 days ago: right message to each?', 'Mark one Won: does it stop?', 'Run it twice in one day: does anyone get chased twice?', 'Empty phone number: does it skip or email instead?'] },
+      { type: 'cards', items: [['Price', 'Setup £150–£300, then £75–£200 a month'], ['Upsell', 'Instant quote builder, so the quotes go out faster too']] },
+      { type: 'quiz', questions: [
+        { q: 'A customer replies "yes let\'s go". What should the system do?', opts: ['Keep chasing', 'Stop chasing once the quote is marked Won', 'Send day 14 anyway'], ans: 1, why: 'Only chase quotes that are still Open.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm8-reviews', module: 8, title: 'Build guide: review getter', minutes: 15,
+    blocks: [
+      { type: 'video', label: 'Build it with me: review getter', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'What it does', body: 'A couple of hours after a job is done or paid, the customer gets a short message asking for a Google review, with a direct link. Happy customers usually leave one when they\'re asked at the right moment.' },
+      { type: 'cards', items: [['Sell it to', 'Salons, barbers, cleaners, trades, garages, cafés'], ['Tools', 'Their job list or booking app, Zapier or Make, SMS or WhatsApp, their Google review link'], ['Running cost', 'Free to a few pounds a month'], ['Build time', '1 to 2 hours']] },
+      { type: 'points', title: 'Step by step', items: [
+        'Get their Google review link from their Google Business Profile ("Ask for reviews" gives you a short link)',
+        'Pick the trigger: a booking marked complete, an invoice paid, or a row added to a "Jobs done" Sheet',
+        'Add a delay of 2 hours (or next morning at 10am for evening jobs)',
+        'Send: "hi [name], thanks for choosing [business] today. if you were happy, a quick review would really help us: [link]"',
+        'Log it in a Sheet so nobody gets asked twice',
+        'Optional: if they reply with a complaint, send it straight to the owner'
+      ] },
+      { type: 'points', title: 'Test it', items: ['Mark a fake job done: message arrives after the delay?', 'Same customer twice in a month: asked only once?', 'Link opens the review box on a phone?'] },
+      { type: 'tip', body: 'Never offer anything in return for a review and never ask only happy customers on purpose. Keep it honest: ask everyone, at the right moment.' },
+      { type: 'cards', items: [['Price', 'Setup £100–£200, then £40–£100 a month'], ['Upsell', 'Monthly report showing reviews gained']] },
+      { type: 'quiz', questions: [
+        { q: 'When is the best time to ask for a review?', opts: ['A month later', 'Shortly after the job is done', 'Before the job'], ans: 1, why: 'Ask while they still remember how good it was.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm8-winback', module: 8, title: 'Build guide: old customer win-back', minutes: 20,
+    blocks: [
+      { type: 'video', label: 'Build it with me: old customer win-back', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'What it does', body: 'Every business has a list of old customers and enquiries nobody ever messages. This sends them a short, personal message, lets AI help handle the replies, and books interested people in. It\'s a one-off campaign you can run again every few months.' },
+      { type: 'cards', items: [['Sell it to', 'Gyms, salons, dentists, kitchen fitters, estate agents: anyone with an old list'], ['Tools', 'Google Sheets, WhatsApp Business or SMS, Zapier or Make, Claude for reply drafts, a booking link'], ['Running cost', 'A few pounds per hundred messages'], ['Build time', '3 to 5 hours']] },
+      { type: 'points', title: 'Step by step', items: [
+        'Export their old customers and enquiries into a Sheet: name, number, what they had or asked about, when',
+        'Clean it: remove duplicates, wrong numbers, and anyone who asked not to be contacted. Only message people the business is allowed to contact',
+        'Write the message with the owner. A question, not a pitch: "hi [name], it\'s [owner] from [business]. you came to us for [thing] a while back, are you still looking for [thing]?"',
+        'Send in batches of 50 to 100 a day, so the owner can keep up with replies',
+        'Replies come into one place. Use Claude to draft a reply for each, which the owner checks and sends, or set rules: interested gets the booking link, "stop" gets removed',
+        'Mark each row: Replied, Booked, Not interested, Stop',
+        'Send the owner a results summary: sent, replied, booked'
+      ] },
+      { type: 'points', title: 'Test it', items: ['Send to 5 test numbers first, including yours', 'Reply "stop" from one: removed?', 'Reply "yes": gets the booking link?', 'Check the names show properly, not [name]'] },
+      { type: 'tip', body: 'Always include a way to opt out, and never use bought lists. It\'s the law, and it protects the owner\'s name.' },
+      { type: 'cards', items: [['Price', '£300–£1,000 per campaign, or setup plus a small fee per booking'], ['Upsell', 'Run it every quarter, and add the review getter for everyone who comes back']] },
+      { type: 'quiz', questions: [
+        { q: 'Who can you message in a win-back campaign?', opts: ['Anyone on a bought list', 'Past customers and enquiries the business is allowed to contact', 'Their competitors\' customers'], ans: 1, why: 'Only people with a real relationship with the business, and always with a way to opt out.' }
+      ] }
+    ]
+  },
+  {
+    id: 'm8-booking', module: 8, title: 'Build guide: online booking and reminders', minutes: 20,
+    blocks: [
+      { type: 'video', label: 'Build it with me: online booking and reminders', note: 'Screen recording coming soon.' },
+      { type: 'text', title: 'What it does', body: 'Customers book themselves from a link instead of messaging back and forth. They get a confirmation, a reminder the day before, and a link to move or cancel. Cancelled slots get offered to a waitlist.' },
+      { type: 'cards', items: [['Sell it to', 'Barbers, salons, PTs, tutors, driving instructors, physios'], ['Tools', 'Cal.com (free plan), Zapier or Make, SMS or WhatsApp, Google Sheets'], ['Running cost', 'Free to a few pounds a month'], ['Build time', '2 to 4 hours']] },
+      { type: 'points', title: 'Step by step', items: [
+        'Set up Cal.com in the business\'s name: their services, how long each takes, prices, opening hours and breaks',
+        'Add booking questions: name, phone, anything they need to know',
+        'Connect it to their Google Calendar so nothing double-books',
+        'Turn on confirmation emails, then add a Zapier or Make step to also send a text: "you\'re booked in for [service] on [day] at [time]. need to move it? [link]"',
+        'Add a reminder 24 hours before by text',
+        'Make a simple waitlist form. When a booking is cancelled, text the first person on the waitlist',
+        'Put the booking link everywhere: Instagram bio, Google profile, website, WhatsApp auto-reply'
+      ] },
+      { type: 'points', title: 'Test it', items: ['Book a slot: confirmation and text arrive?', 'Book one for tomorrow: reminder arrives?', 'Cancel it: waitlist person gets a text?', 'Try to book outside opening hours: blocked?'] },
+      { type: 'cards', items: [['Price', 'Setup £150–£300, then £50–£150 a month'], ['Upsell', 'Add the review getter after every appointment, and the FAQ reply assistant for DMs']] },
+      { type: 'quiz', questions: [
+        { q: 'Where should the booking link go?', opts: ['Only in a drawer', 'Instagram bio, Google profile, website and WhatsApp auto-reply', 'Nowhere'], ans: 1, why: 'Everywhere customers already find them.' }
       ] }
     ]
   }
